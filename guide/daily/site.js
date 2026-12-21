@@ -78,14 +78,22 @@
         b.setAttribute('aria-pressed','true'); state[key]=b.dataset.v; apply();
       });});
     });
+    // v1.6: постраничный показ (data-page) и кнопка «Показать ещё»; ?r=рубрика&t=тип в адресе выбирают фильтр
+    var per=parseInt(box.dataset.page||'0',10)||0, lim=per, more=box.querySelector('[data-more]');
+    try{ var q=new URLSearchParams(location.search); box.querySelectorAll('.filters').forEach(function(g){ var v=q.get(g.dataset.key); var b=v&&g.querySelector('button[data-v="'+v+'"]');
+      if(b){ g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true'); state[g.dataset.key]=v; } }); }catch(e){}
+    box.querySelectorAll('.filters button').forEach(function(b){ b.addEventListener('click',function(){ lim=per; apply(); },true); });
     function apply(){
       var shown=0;
       target.forEach(function(r){
         var ok=Object.keys(state).every(function(k){return state[k]==='all'||(' '+(r.dataset[k]||'')+' ').indexOf(' '+state[k]+' ')>-1;});
-        r.hidden=!ok; if(ok) shown++;
+        if(ok) shown++;
+        r.hidden=!ok||(per>0&&shown>lim);
       });
-      var c=box.querySelector('.count'); if(c) c.textContent=shown;
+      var c=box.querySelector('.count'); if(c) c.textContent=per&&shown>lim?Math.min(shown,lim)+' из '+shown:shown;
+      if(more){ more.hidden=!(per>0&&shown>lim); var rest=shown-lim; more.textContent='Показать ещё'+(rest>0?' '+Math.min(per,rest)+(rest>per?' (осталось '+rest+')':''):''); }
     }
+    if(more) more.addEventListener('click',function(){ lim+=per; apply(); });
     apply();
   });
 })();

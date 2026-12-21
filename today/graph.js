@@ -1,3 +1,4 @@
+function NDpub(n,p){n=+n;var a=n%10,b=n%100;if(p)return n+' '+(a==1&&b!=11?'публикации':'публикациях');return n+' '+(a==1&&b!=11?'публикация':(a>=2&&a<=4&&(b<12||b>14))?'публикации':'публикаций');}
 // Nagazi Daily v0.8: эго-граф и сеть связей (d3-force).
 // Сплошная линия – совместное упоминание в материалах, пунктир – членство в партии или органе.
 (function(){
@@ -41,7 +42,7 @@
     var lk=g.append('g').selectAll('line').data(links).join('line')
       .attr('class',function(l){var a=l.source.id||l.source,b=l.target.id||l.target;return 'lk'+(l.m.length?'':' mem')+(opt.center&&a!==opt.center&&b!==opt.center?' lk2':'');})
       .attr('stroke-width',function(l){return l.m.length?1+4*l.w/maxw:1.5;});
-    lk.append('title').text(function(l){return (l.m.length?'вместе в '+l.m.length+' мат.':'')+(l.mem?(l.m.length?' · ':'')+(l.role?'инициатор или ответственный':'членство'):'');});
+    lk.append('title').text(function(l){return (l.m.length?'вместе в '+NDpub(l.m.length,1):'')+(l.mem?(l.m.length?' · ':'')+(l.role?'инициатор или ответственный':'членство'):'');});
     // широкая невидимая зона нажатия для рёбер
     var hit=g.append('g').selectAll('line').data(links).join('line').attr('stroke','transparent').attr('stroke-width',12).style('cursor','pointer');
     var top={}; if(opt.labels) opt.labels.forEach(function(i){top[i]=1;});
@@ -55,7 +56,7 @@
       var shw=opt.labels?(n.id===opt.center||top[n.id]||(!opt.center&&n.t==='party')):(r>=(sm?20:15.4)||n.id===opt.hl);
       s.append('text').attr('class','lbl'+(shw?'':' hid')).attr('text-anchor','middle').attr('y',r+14).text(short(n.label,sm?16:24));
     });
-    nd.append('title').text(function(n){return n.label+(n.pos?' – '+n.pos:'')+(n.w?' · вместе в '+n.w+' мат.':(n.mem?' · членство':''));});
+    nd.append('title').text(function(n){return n.label+(n.pos?' – '+n.pos:'')+(n.w?' · вместе в '+NDpub(n.w,1):(n.mem?' · членство':''));});
     var sim=d3.forceSimulation(nodes)
       .force('link',d3.forceLink(links).id(function(n){return n.id;}).distance(function(l){return (opt.center?(sm?90:130):70)-Math.min(30,l.w*6);}).strength(function(l){var c=opt.center; if(!c) return .5; var a=l.source.id||l.source,b=l.target.id||l.target; return (a===c||b===c)?.15:.02;}))
       .force('charge',d3.forceManyBody().strength(opt.center?-420:-260))
@@ -138,7 +139,7 @@
         var per=st.days?'за '+st.days+' дней':'за всё время';
         info.innerHTML='<div class="pt" style="display:flex;gap:10px;align-items:center">'+av(n)+'<div><b style="font:600 18px/1.25 Literata,serif">'+esc(n.label)+'</b><p class="small muted" style="margin:2px 0 0">'+esc(n.pos||TN[n.t]||'')+'</p></div></div><p class="small" style="margin:8px 0"><a href="'+n.href+'">'+(n.t==='person'?'Карточка':'Страница')+'</a>'+(n.t==='person'?' · <a href="./tag.html?id='+encodeURIComponent(n.id)+'">все материалы</a>':'')+'</p>'+
           '<h4 class="kick" style="margin:10px 0 4px">Ключевые материалы '+per+'</h4>'+(ms.length?'<ul class="small">'+ms.slice(0,5).map(function(m){return '<li><a href="'+m.href+'">'+esc(m.title)+'</a> · '+dd(m.date)+'</li>';}).join('')+'</ul>':'<p class="small muted">Нет материалов '+per+'.</p>')+
-          (top.length?'<h4 class="kick" style="margin:10px 0 4px">Вместе с</h4><ul class="small">'+top.map(function(e){return '<li>'+esc(G.by[e].label)+' – '+co[e]+' мат.</li>';}).join('')+'</ul>':'');
+          (top.length?'<h4 class="kick" style="margin:10px 0 4px">Вместе с</h4><ul class="small">'+top.map(function(e){return '<li>'+esc(G.by[e].label)+' – '+NDpub(co[e])+'</li>';}).join('')+'</ul>':'');
       }
       function select(n,src){ hl=n.id; show(n); if(cur) cur.nd.classed('hl',function(x){return x.id===hl;}); if(mob()&&D){ only=n.id; renderList(); if(src==='find') info.scrollIntoView({block:'start'}); } }
       function build(){
@@ -152,7 +153,7 @@
       function renderList(){
         lh.hidden=false; lh.textContent=only?'Связи: '+G.by[only].label:'Самые частые связи';
         var L=D.links.filter(function(l){return l.m.length&&(!only||l.s===only||l.t===only);}).sort(function(a,b){return b.m.length-a.m.length;}).slice(0,25);
-        list.innerHTML=L.map(function(l){var a=G.by[l.s],b=G.by[l.t];return '<li>'+av(a)+av(b)+'<span><b>'+esc(a.label)+' – '+esc(b.label)+'</b><small>вместе в '+l.m.length+' мат.'+(l.mem?' · членство':'')+' · <a href="#" data-e="'+esc(l.s+'|'+l.t)+'">общие материалы</a></small></span></li>';}).join('')||'<li class="muted">Нет связей за выбранный период.</li>';
+        list.innerHTML=L.map(function(l){var a=G.by[l.s],b=G.by[l.t];return '<li>'+av(a)+av(b)+'<span><b>'+esc(a.label)+' – '+esc(b.label)+'</b><small>вместе в '+NDpub(l.m.length,1)+(l.mem?' · членство':'')+' · <a href="#" data-e="'+esc(l.s+'|'+l.t)+'">общие материалы</a></small></span></li>';}).join('')||'<li class="muted">Нет связей за выбранный период.</li>';
         list.querySelectorAll('[data-e]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var p=a.dataset.e.split('|'),l=D.links.find(function(x){return x.s===p[0]&&x.t===p[1];});info.innerHTML=edgeText(G,l);info.scrollIntoView({block:'nearest'});});});
       }
       function render(){

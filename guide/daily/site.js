@@ -1,3 +1,4 @@
+function NDpub(n,p){n=+n;var a=n%10,b=n%100;if(p)return n+' '+(a==1&&b!=11?'публикации':'публикациях');return n+' '+(a==1&&b!=11?'публикация':(a>=2&&a<=4&&(b<12||b>14))?'публикации':'публикаций');}
 // Nagazi Daily v0.6
 (function(){
   var root=document.documentElement;
@@ -204,7 +205,7 @@
       document.title=(n.tag||n.label)+' · Nagazi Daily';
       tp.innerHTML='<div class="pt" style="display:flex;gap:16px;align-items:center">'+av(n,'av')+'<div style="min-width:0"><span class="kick">Тег</span><h1 style="margin:4px 0">'+esc(n.tag||n.label)+'</h1><p class="muted" style="margin:0">'+esc(n.pos||'')+' · '+plm(ms.length)+' · <a href="'+n.href+'">карточка</a></p></div></div>'+
        '<div class="grid" style="margin-top:20px"><div class="main">'+ms.map(function(m){return '<article class="mc mc-s"><a class="th" href="'+m.href+'"><img src="'+m.img+'" alt="" width="480" height="360" loading="lazy"></a><div class="mb"><span class="rub">'+esc(m.rub)+'</span> <span class="tp">'+esc(m.typ)+'</span><h3><a href="'+m.href+'">'+esc(m.title)+'</a></h3><div class="mm"><time>'+m.date.split('-').reverse().join('.')+'</time></div></div></article>';}).join('')+'</div>'+
-       '<aside class="side">'+(top.length?'<h3>Фигурирует вместе с</h3>':'')+'<ul class="plist">'+top.map(function(e){var x=G.by[e];return '<li>'+av(x,'av')+'<span><a href="./tag.html?id='+encodeURIComponent(e)+'">'+esc(x.label)+'</a><small>вместе в '+co[e]+' мат.</small></span></li>';}).join('')+'</ul><p class="gnote">'+esc(G.note)+'</p></aside></div>';
+       '<aside class="side">'+(top.length?'<h3>Фигурирует вместе с</h3>':'')+'<ul class="plist">'+top.map(function(e){var x=G.by[e];return '<li>'+av(x,'av')+'<span><a href="./tag.html?id='+encodeURIComponent(e)+'">'+esc(x.label)+'</a><small>вместе в '+NDpub(co[e],1)+'</small></span></li>';}).join('')+'</ul><p class="gnote">'+esc(G.note)+'</p></aside></div>';
       tp.querySelectorAll('.plist img').forEach(function(i){i.width=40;i.height=40;});
     });
   }
@@ -213,7 +214,7 @@
 // ===== v0.8 =====
 (function(){
   function grp(root,sel,cb){ root.querySelectorAll(sel).forEach(function(b){ b.addEventListener('click',function(){ root.querySelectorAll(sel).forEach(function(x){x.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true'); cb(b.dataset.v||b.dataset.view); }); }); }
-  // «Пока вас не было»: 7 / 30 дней
+  // «Новости короткой строкой»: 7 / 30 дней
   document.querySelectorAll('[data-away]').forEach(function(s){
     var f=function(v){ s.querySelectorAll('.awl li').forEach(function(li){ li.hidden=+li.dataset.d>+v; }); };
     grp(s,'.filters button',f); f(7);
@@ -225,4 +226,72 @@
   var df=document.querySelector('[data-deckf]');
   if(df){ grp(df,'button',function(v){ document.querySelectorAll('.dcard').forEach(function(c){ c.hidden=v!=='all'&&c.dataset.b!==v; }); }); }
   if(window.NDprop) window.NDprop();
+})();
+// v1.7: колонки без пустот. [data-fit] – сетка, [data-fc] – колонки, [data-fi] – скрытые кандидаты на добор высоты
+(function(){
+  var LOC=window.NDcity&&window.NDcity!=='all'?window.NDcity:'';
+  var TOL=40, shown={};
+  function mob(){ return window.matchMedia('(max-width:900px)').matches; }
+  // кружок «Мой город» – снимок выбранного города без повтора на странице
+  var st=document.querySelector('a.story[data-si-'+LOC+']');
+  if(st){ var k=st.getAttribute('data-si-'+LOC), im=st.querySelector('.ring img'); if(im&&k){ im.src='./img/'+k+'-960.webp'; im.srcset='./img/'+k+'-480.webp 480w, ./img/'+k+'-960.webp 960w'; } }
+  // баннер у рассылки: случайный проект семьи
+  var bn=[].slice.call(document.querySelectorAll('.sbanw [data-ban]'));
+  if(bn.length){ var b=bn[Math.floor(Math.random()*bn.length)]; b.hidden=false; shown[b.getAttribute('data-ban')]='ban'; }
+  // промо в колонках – в случайном порядке
+  document.querySelectorAll('[data-fc]').forEach(function(c){
+    var ps=[].slice.call(c.querySelectorAll('[data-promo]')); if(!ps.length) return;
+    for(var i=ps.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=ps[i]; ps[i]=ps[j]; ps[j]=t; }
+    var par=ps[0].parentNode; ps.forEach(function(p){ par.appendChild(p); });
+  });
+  // календарь: события выбранного города
+  document.querySelectorAll('[data-fc] li[data-city]').forEach(function(li){ if(LOC&&li.getAttribute('data-city')!==LOC) li.setAttribute('data-off',''); });
+  function vis(el){ return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length); }
+  function bottom(c){ return c.getBoundingClientRect().bottom; }
+  function imgOn(k,self){ var r=false; document.querySelectorAll('img[src*="/'+k+'-"]').forEach(function(i){ if(!self.contains(i)&&vis(i)) r=true; }); return r; }
+  function show(x,on){ x.hidden=!on; var kb=x.closest('[data-kor]'); if(kb){ kb.hidden=!kb.querySelector('li[data-fi]:not([hidden])'); } }
+  function okPromo(x,g){ var id=x.getAttribute('data-promo'); if(!id) return true; if(shown[id]&&shown[id]!==g) return false; return !imgOn(x.getAttribute('data-k'),x); }
+  function cands(c){ var a=[].slice.call(c.querySelectorAll('[data-fi]:not([data-off])')).map(function(x,i){return [x,+(x.getAttribute('data-p')||0),i];});
+    a.sort(function(p,q){ return p[1]-q[1]||p[2]-q[2]; }); return a.map(function(p){return p[0];}); }
+  function fit(g,gi){
+    var cols=[].slice.call(g.querySelectorAll('[data-fc]')).filter(function(c){ return c.closest('[data-fit]')===g&&!c.hidden; });
+    cols.forEach(function(c){ c.querySelectorAll('[data-fi]').forEach(function(x){ show(x,false); }); });
+    Object.keys(shown).forEach(function(k){ if(shown[k]===gi) delete shown[k]; });
+    cols=cols.filter(vis); if(!cols.length) return;
+    if(mob()){ cols.forEach(function(c){ var n=+(c.getAttribute('data-m')||0); cands(c).forEach(function(x){ if(n>0&&okPromo(x,gi)){ show(x,true); n--; if(x.hasAttribute('data-promo')) shown[x.getAttribute('data-promo')]=gi; } }); }); return; }
+    if(cols.length<2) return;
+    var q=cols.map(cands), stk=cols.map(function(){return [];});
+    function on(x){ show(x,true); if(x.hasAttribute('data-promo')) shown[x.getAttribute('data-promo')]=gi; }
+    function off(x){ show(x,false); if(x.hasAttribute('data-promo')) delete shown[x.getAttribute('data-promo')]; }
+    function spread(){ var bs=cols.map(bottom); return Math.max.apply(null,bs)-Math.min.apply(null,bs); }
+    function fill(){
+      var dead={};
+      for(var n=0;n<300;n++){
+        var bs=cols.map(bottom), mx=Math.max.apply(null,bs), i=-1;
+        for(var j=0;j<cols.length;j++) if(!dead[j]&&(i<0||bs[j]<bs[i])) i=j;
+        if(i<0||mx-bs[i]<=TOL) return;
+        var oth=q.some(function(r,j){ return j!==i&&r.some(function(x){return x.hidden;}); }), ok=false;
+        for(var k=0;k<q[i].length;k++){ var x=q[i][k]; if(!x.hidden||!okPromo(x,gi)) continue;
+          on(x); var nb=bottom(cols[i]);
+          if(nb<=mx+TOL||(oth&&nb-mx<mx-bs[i])){ stk[i].push(x); ok=true; break; }
+          off(x); }
+        if(!ok) dead[i]=1;
+      }
+    }
+    fill();
+    for(var r=0;r<8&&spread()>TOL;r++){
+      var bs=cols.map(bottom), L=bs.indexOf(Math.max.apply(null,bs)), d=spread();
+      if(!stk[L].length) break;
+      var x=stk[L].pop(); off(x); fill();
+      if(spread()>=d){ on(x); stk[L].push(x); break; }
+    }
+  }
+  function run(){ document.querySelectorAll('[data-fit]').forEach(function(g,i){ fit(g,'g'+i); }); }
+  window.NDfit=run;
+  run();
+  var t; function later(){ clearTimeout(t); t=setTimeout(run,120); }
+  window.addEventListener('load',run);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(run);
+  var w0=window.innerWidth; window.addEventListener('resize',function(){ if(window.innerWidth!==w0){ w0=window.innerWidth; later(); } });
+  document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-more],.citysw a,.cnot,.tf button,[data-t]')) setTimeout(run,60); });
 })();

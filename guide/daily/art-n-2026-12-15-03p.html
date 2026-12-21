@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html class="staticrypt-html">
+    <head>
+        <meta charset="utf-8" />
+        <title>Nagazi – закрытое превью</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <!-- do not cache this page -->
+        <meta http-equiv="cache-control" content="max-age=0" />
+        <meta http-equiv="cache-control" content="no-cache" />
+        <meta http-equiv="expires" content="0" />
+        <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+        <meta http-equiv="pragma" content="no-cache" />
+
+        <style>
+            .staticrypt-hr {
+                margin-top: 20px;
+                margin-bottom: 20px;
+                border: 0;
+                border-top: 1px solid #eee;
+            }
+
+            .staticrypt-page {
+                width: 360px;
+                padding: 8% 0 0;
+                margin: auto;
+                box-sizing: border-box;
+            }
+
+            .staticrypt-form {
+                position: relative;
+                z-index: 1;
+                background: #ffffff;
+                max-width: 360px;
+                margin: 0 auto 100px;
+                padding: 45px;
+                text-align: center;
+                box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+            }
+
+            .staticrypt-form input[type="password"],
+            input[type="text"] {
+                background: inherit;
+                border: 0;
+                box-sizing: border-box; /* This ensures padding is included in the total width */
+                font-size: 14px;
+                outline: 0;
+                padding: 15px 30px 15px 15px; /* Adjust the padding to ensure there is space for the icon */
+                width: 100%;
+            }
+
+            .staticrypt-password-container {
+                position: relative;
+                outline: 0;
+                background: #f2f2f2;
+                width: 100%;
+                border: 0;
+                margin: 0 0 15px;
+                box-sizing: border-box;
+            }
+
+            .staticrypt-toggle-password-visibility {
+                cursor: pointer;
+                height: 20px;
+                opacity: 60%;
+                padding: 13px;
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 20px;
+            }
+
+            .staticrypt-form .staticrypt-decrypt-button {
+                text-transform: uppercase;
+                outline: 0;
+                background: #a8322b;
+                width: 100%;
+                border: 0;
+                padding: 15px;
+                color: #ffffff;
+                font-size: 14px;
+                cursor: pointer;
+            }
+
+            .staticrypt-form .staticrypt-decrypt-button:hover,
+            .staticrypt-form .staticrypt-decrypt-button:active,
+            .staticrypt-form .staticrypt-decrypt-button:focus {
+                background: #a8322b;
+                filter: brightness(92%);
+            }
+
+            .staticrypt-html {
+                height: 100%;
+            }
+
+            .staticrypt-body {
+                height: 100%;
+                margin: 0;
+            }
+
+            .staticrypt-content {
+                height: 100%;
+                margin-bottom: 1em;
+                background: #f6f1e7;
+                font-family: "Arial", sans-serif;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            .staticrypt-instructions {
+                margin-top: -1em;
+                margin-bottom: 1em;
+            }
+
+            .staticrypt-title {
+                font-size: 1.5em;
+            }
+
+            label.staticrypt-remember {
+                display: flex;
+                align-items: center;
+                margin-bottom: 1em;
+            }
+
+            .staticrypt-remember input[type="checkbox"] {
+                transform: scale(1.5);
+                margin-right: 1em;
+            }
+
+            .hidden {
+                display: none !important;
+            }
+
+            .staticrypt-spinner-container {
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .staticrypt-spinner {
+                display: inline-block;
+                width: 2rem;
+                height: 2rem;
+                vertical-align: text-bottom;
+                border: 0.25em solid gray;
+                border-right-color: transparent;
+                border-radius: 50%;
+                -webkit-animation: spinner-border 0.75s linear infinite;
+                animation: spinner-border 0.75s linear infinite;
+                animation-duration: 0.75s;
+                animation-timing-function: linear;
+                animation-delay: 0s;
+                animation-iteration-count: infinite;
+                animation-direction: normal;
+                animation-fill-mode: none;
+                animation-play-state: running;
+                animation-name: spinner-border;
+            }
+
+            @keyframes spinner-border {
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            @media screen and (-webkit-min-device-pixel-ratio: 0) {
+                .staticrypt-form input[type="password"],
+                input[type="text"] {
+                    font-size: 16px;
+                }
+            }
+        </style>
+    </head>
+
+    <body class="staticrypt-body">
+        <div id="staticrypt_loading" class="staticrypt-spinner-container">
+            <div class="staticrypt-spinner"></div>
+        </div>
+
+        <div id="staticrypt_content" class="staticrypt-content hidden">
+            <div class="staticrypt-page">
+                <div class="staticrypt-form">
+                    <div class="staticrypt-instructions">
+                        <p class="staticrypt-title">Nagazi – закрытое превью</p>
+                        <p>Введите пароль, чтобы открыть превью</p>
+                    </div>
+
+                    <hr class="staticrypt-hr" />
+
+                    <form id="staticrypt-form" action="#" method="post">
+                        <div class="staticrypt-password-container">
+                            <input
+                                id="staticrypt-password"
+                                type="password"
+                                name="password"
+                                placeholder="Пароль"
+                                autofocus
+                            />
+
+                            <img
+                                class="staticrypt-toggle-password-visibility"
+                                alt="Show password"
+                                title="Show password"
+                                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg=="
+                            />
+                        </div>
+
+                        <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
+                            <input id="staticrypt-remember" checked type="checkbox" name="remember" />
+                            Запомнить на этом устройстве
+                        </label>
+
+                        <input type="submit" class="staticrypt-decrypt-button" value="Открыть" />
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // these variables will be filled when generating the file - the template format is 'variable_name'
+            const staticryptInitiator = ((function(){
+  const exports = {};
+  const cryptoEngine = ((function(){
+  const exports = {};
+  const { subtle } = crypto;
+
+const IV_BITS = 16 * 8;
+const HEX_BITS = 4;
+const ENCRYPTION_ALGO = "AES-CBC";
+
+/**
+ * Translates between utf8 encoded hexadecimal strings
+ * and Uint8Array bytes.
+ */
+const HexEncoder = {
+    /**
+     * hex string -> bytes
+     * @param {string} hexString
+     * @returns {Uint8Array}
+     */
+    parse: function (hexString) {
+        if (hexString.length % 2 !== 0) throw "Invalid hexString";
+        const arrayBuffer = new Uint8Array(hexString.length / 2);
+
+        for (let i = 0; i < hexString.length; i += 2) {
+            const byteValue = parseInt(hexString.substring(i, i + 2), 16);
+            if (isNaN(byteValue)) {
+                throw "Invalid hexString";
+            }
+            arrayBuffer[i / 2] = byteValue;
+        }
+        return arrayBuffer;
+    },
+
+    /**
+     * bytes -> hex string
+     * @param {Uint8Array} bytes
+     * @returns {string}
+     */
+    stringify: function (bytes) {
+        const hexBytes = [];
+
+        for (let i = 0; i < bytes.length; ++i) {
+            let byteString = bytes[i].toString(16);
+            if (byteString.length < 2) {
+                byteString = "0" + byteString;
+            }
+            hexBytes.push(byteString);
+        }
+        return hexBytes.join("");
+    },
+};
+
+/**
+ * Translates between utf8 strings and Uint8Array bytes.
+ */
+const UTF8Encoder = {
+    parse: function (str) {
+        return new TextEncoder().encode(str);
+    },
+
+    stringify: function (bytes) {
+        return new TextDecoder().decode(bytes);
+    },
+};
+
+/**
+ * Salt and encrypt a msg with a password.
+ */
+async function encrypt(msg, hashedPassword) {
+    // Must be 16 bytes, unpredictable, and preferably cryptographically random. However, it need not be secret.
+    // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt#parameters
+    const iv = crypto.getRandomValues(new Uint8Array(IV_BITS / 8));
+
+    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["encrypt"]);
+
+    const encrypted = await subtle.encrypt(
+        {
+            name: ENCRYPTION_ALGO,
+            iv: iv,
+        },
+        key,
+        UTF8Encoder.parse(msg)
+    );
+
+    // iv will be 32 hex characters, we prepend it to the ciphertext for use in decryption
+    return HexEncoder.stringify(iv) + HexEncoder.stringify(new Uint8Array(encrypted));
+}
+exports.encrypt = encrypt;
+
+/**
+ * Decrypt a salted msg using a password.
+ *
+ * @param {string} encryptedMsg
+ * @param {string} hashedPassword
+ * @returns {Promise<string>}
+ */
+async function decrypt(encryptedMsg, hashedPassword) {
+    const ivLength = IV_BITS / HEX_BITS;
+    const iv = HexEncoder.parse(encryptedMsg.substring(0, ivLength));
+    const encrypted = encryptedMsg.substring(ivLength);
+
+    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["decrypt"]);
+
+    const outBuffer = await subtle.decrypt(
+        {
+            name: ENCRYPTION_ALGO,
+            iv: iv,
+        },
+        key,
+        HexEncoder.parse(encrypted)
+    );
+
+    return UTF8Encoder.stringify(new Uint8Array(outBuffer));
+}
+exports.decrypt = decrypt;
+
+/**
+ * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @returns {Promise<string>}
+ */
+async function hashPassword(password, salt) {
+    // we hash the password in multiple steps, each adding more iterations. This is because we used to allow less
+    // iterations, so for backward compatibility reasons, we need to support going from that to more iterations.
+    let hashedPassword = await hashLegacyRound(password, salt);
+
+    hashedPassword = await hashSecondRound(hashedPassword, salt);
+
+    return hashThirdRound(hashedPassword, salt);
+}
+exports.hashPassword = hashPassword;
+
+/**
+ * This hashes the password with 1k iterations. This is a low number, we need this function to support backwards
+ * compatibility.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @returns {Promise<string>}
+ */
+function hashLegacyRound(password, salt) {
+    return pbkdf2(password, salt, 1000, "SHA-1");
+}
+exports.hashLegacyRound = hashLegacyRound;
+
+/**
+ * Add a second round of iterations. This is because we used to use 1k, so for backwards compatibility with
+ * remember-me/autodecrypt links, we need to support going from that to more iterations.
+ *
+ * @param hashedPassword
+ * @param salt
+ * @returns {Promise<string>}
+ */
+function hashSecondRound(hashedPassword, salt) {
+    return pbkdf2(hashedPassword, salt, 14000, "SHA-256");
+}
+exports.hashSecondRound = hashSecondRound;
+
+/**
+ * Add a third round of iterations to bring total number to 600k. This is because we used to use 1k, then 15k, so for
+ * backwards compatibility with remember-me/autodecrypt links, we need to support going from that to more iterations.
+ *
+ * @param hashedPassword
+ * @param salt
+ * @returns {Promise<string>}
+ */
+function hashThirdRound(hashedPassword, salt) {
+    return pbkdf2(hashedPassword, salt, 585000, "SHA-256");
+}
+exports.hashThirdRound = hashThirdRound;
+
+/**
+ * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @param {int} iterations
+ * @param {string} hashAlgorithm
+ * @returns {Promise<string>}
+ */
+async function pbkdf2(password, salt, iterations, hashAlgorithm) {
+    const key = await subtle.importKey("raw", UTF8Encoder.parse(password), "PBKDF2", false, ["deriveBits"]);
+
+    const keyBytes = await subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            hash: hashAlgorithm,
+            iterations,
+            salt: UTF8Encoder.parse(salt),
+        },
+        key,
+        256
+    );
+
+    return HexEncoder.stringify(new Uint8Array(keyBytes));
+}
+
+function generateRandomSalt() {
+    const bytes = crypto.getRandomValues(new Uint8Array(128 / 8));
+
+    return HexEncoder.stringify(new Uint8Array(bytes));
+}
+exports.generateRandomSalt = generateRandomSalt;
+
+async function signMessage(hashedPassword, message) {
+    const key = await subtle.importKey(
+        "raw",
+        HexEncoder.parse(hashedPassword),
+        {
+            name: "HMAC",
+            hash: "SHA-256",
+        },
+        false,
+        ["sign"]
+    );
+    const signature = await subtle.sign("HMAC", key, UTF8Encoder.parse(message));
+
+    return HexEncoder.stringify(new Uint8Array(signature));
+}
+exports.signMessage = signMessage;
+
+function getRandomAlphanum() {
+    const possibleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+    let byteArray;
+    let parsedInt;
+
+    // Keep generating new random bytes until we get a value that falls
+    // within a range that can be evenly divided by possibleCharacters.length
+    do {
+        byteArray = crypto.getRandomValues(new Uint8Array(1));
+        // extract the lowest byte to get an int from 0 to 255 (probably unnecessary, since we're only generating 1 byte)
+        parsedInt = byteArray[0] & 0xff;
+    } while (parsedInt >= 256 - (256 % possibleCharacters.length));
+
+    // Take the modulo of the parsed integer to get a random number between 0 and totalLength - 1
+    const randomIndex = parsedInt % possibleCharacters.length;
+
+    return possibleCharacters[randomIndex];
+}
+
+/**
+ * Generate a random string of a given length.
+ *
+ * @param {int} length
+ * @returns {string}
+ */
+function generateRandomString(length) {
+    let randomString = "";
+
+    for (let i = 0; i < length; i++) {
+        randomString += getRandomAlphanum();
+    }
+
+    return randomString;
+}
+exports.generateRandomString = generateRandomString;
+
+  return exports;
+})());
+const codec = ((function(){
+  const exports = {};
+  /**
+ * Initialize the codec with the provided cryptoEngine - this return functions to encode and decode messages.
+ *
+ * @param cryptoEngine - the engine to use for encryption / decryption
+ */
+function init(cryptoEngine) {
+    const exports = {};
+
+    /**
+     * Top-level function for encoding a message.
+     * Includes password hashing, encryption, and signing.
+     *
+     * @param {string} msg
+     * @param {string} password
+     * @param {string} salt
+     *
+     * @returns {string} The encoded text
+     */
+    async function encode(msg, password, salt) {
+        const hashedPassword = await cryptoEngine.hashPassword(password, salt);
+
+        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
+
+        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
+        // it in localStorage safely, we don't use the clear text password)
+        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
+
+        return hmac + encrypted;
+    }
+    exports.encode = encode;
+
+    /**
+     * Encode using a password that has already been hashed. This is useful to encode multiple messages in a row, that way
+     * we don't need to hash the password multiple times.
+     *
+     * @param {string} msg
+     * @param {string} hashedPassword
+     *
+     * @returns {string} The encoded text
+     */
+    async function encodeWithHashedPassword(msg, hashedPassword) {
+        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
+
+        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
+        // it in localStorage safely, we don't use the clear text password)
+        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
+
+        return hmac + encrypted;
+    }
+    exports.encodeWithHashedPassword = encodeWithHashedPassword;
+
+    /**
+     * Top-level function for decoding a message.
+     * Includes signature check and decryption.
+     *
+     * @param {string} signedMsg
+     * @param {string} hashedPassword
+     * @param {string} salt
+     * @param {int} backwardCompatibleAttempt
+     * @param {string} originalPassword
+     *
+     * @returns {Object} {success: true, decoded: string} | {success: false, message: string}
+     */
+    async function decode(signedMsg, hashedPassword, salt, backwardCompatibleAttempt = 0, originalPassword = "") {
+        const encryptedHMAC = signedMsg.substring(0, 64);
+        const encryptedMsg = signedMsg.substring(64);
+        const decryptedHMAC = await cryptoEngine.signMessage(hashedPassword, encryptedMsg);
+
+        if (decryptedHMAC !== encryptedHMAC) {
+            // we have been raising the number of iterations in the hashing algorithm multiple times, so to support the old
+            // remember-me/autodecrypt links we need to try bringing the old hashes up to speed.
+            originalPassword = originalPassword || hashedPassword;
+            if (backwardCompatibleAttempt === 0) {
+                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt);
+
+                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
+            }
+            if (backwardCompatibleAttempt === 1) {
+                let updatedHashedPassword = await cryptoEngine.hashSecondRound(originalPassword, salt);
+                updatedHashedPassword = await cryptoEngine.hashThirdRound(updatedHashedPassword, salt);
+
+                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
+            }
+
+            return { success: false, message: "Signature mismatch" };
+        }
+
+        return {
+            success: true,
+            decoded: await cryptoEngine.decrypt(encryptedMsg, hashedPassword),
+        };
+    }
+    exports.decode = decode;
+
+    return exports;
+}
+exports.init = init;
+
+  return exports;
+})());
+const decode = codec.init(cryptoEngine).decode;
+
+/**
+ * Initialize the staticrypt module, that exposes functions callbable by the password_template.
+ *
+ * @param {{
+ *  staticryptEncryptedMsgUniqueVariableName: string,
+ *  isRememberEnabled: boolean,
+ *  rememberDurationInDays: number,
+ *  staticryptSaltUniqueVariableName: string,
+ * }} staticryptConfig - object of data that is stored on the password_template at encryption time.
+ *
+ * @param {{
+ *  rememberExpirationKey: string,
+ *  rememberPassphraseKey: string,
+ *  replaceHtmlCallback: function,
+ *  clearLocalStorageCallback: function,
+ * }} templateConfig - object of data that can be configured by a custom password_template.
+ */
+function init(staticryptConfig, templateConfig) {
+    const exports = {};
+
+    /**
+     * Decrypt our encrypted page, replace the whole HTML.
+     *
+     * @param {string} hashedPassword
+     * @returns {Promise<boolean>}
+     */
+    async function decryptAndReplaceHtml(hashedPassword) {
+        const { staticryptEncryptedMsgUniqueVariableName, staticryptSaltUniqueVariableName } = staticryptConfig;
+        const { replaceHtmlCallback } = templateConfig;
+
+        const result = await decode(
+            staticryptEncryptedMsgUniqueVariableName,
+            hashedPassword,
+            staticryptSaltUniqueVariableName
+        );
+        if (!result.success) {
+            return false;
+        }
+        const plainHTML = result.decoded;
+
+        // if the user configured a callback call it, otherwise just replace the whole HTML
+        if (typeof replaceHtmlCallback === "function") {
+            replaceHtmlCallback(plainHTML);
+        } else {
+            document.write(plainHTML);
+            document.close();
+        }
+
+        return true;
+    }
+
+    /**
+     * Attempt to decrypt the page and replace the whole HTML.
+     *
+     * @param {string} password
+     * @param {boolean} isRememberChecked
+     *
+     * @returns {Promise<{isSuccessful: boolean, hashedPassword?: string}>} - we return an object, so that if we want to
+     *   expose more information in the future we can do it without breaking the password_template
+     */
+    async function handleDecryptionOfPage(password, isRememberChecked) {
+        const { staticryptSaltUniqueVariableName } = staticryptConfig;
+
+        // decrypt and replace the whole page
+        const hashedPassword = await cryptoEngine.hashPassword(password, staticryptSaltUniqueVariableName);
+        return handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked);
+    }
+    exports.handleDecryptionOfPage = handleDecryptionOfPage;
+
+    async function handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked) {
+        const { isRememberEnabled, rememberDurationInDays } = staticryptConfig;
+        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
+
+        const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
+
+        if (!isDecryptionSuccessful) {
+            return {
+                isSuccessful: false,
+                hashedPassword,
+            };
+        }
+
+        // remember the hashedPassword and set its expiration if necessary
+        if (isRememberEnabled && isRememberChecked) {
+            window.localStorage.setItem(rememberPassphraseKey, hashedPassword);
+
+            // set the expiration if the duration isn't 0 (meaning no expiration)
+            if (rememberDurationInDays > 0) {
+                window.localStorage.setItem(
+                    rememberExpirationKey,
+                    (new Date().getTime() + rememberDurationInDays * 24 * 60 * 60 * 1000).toString()
+                );
+            }
+        }
+
+        return {
+            isSuccessful: true,
+            hashedPassword,
+        };
+    }
+    exports.handleDecryptionOfPageFromHash = handleDecryptionOfPageFromHash;
+
+    /**
+     * Clear localstorage from staticrypt related values
+     */
+    function clearLocalStorage() {
+        const { clearLocalStorageCallback, rememberExpirationKey, rememberPassphraseKey } = templateConfig;
+
+        if (typeof clearLocalStorageCallback === "function") {
+            clearLocalStorageCallback();
+        } else {
+            localStorage.removeItem(rememberPassphraseKey);
+            localStorage.removeItem(rememberExpirationKey);
+        }
+    }
+
+    async function handleDecryptOnLoad() {
+        let isSuccessful = await decryptOnLoadFromUrl();
+
+        if (!isSuccessful) {
+            isSuccessful = await decryptOnLoadFromRememberMe();
+        }
+
+        return { isSuccessful };
+    }
+    exports.handleDecryptOnLoad = handleDecryptOnLoad;
+
+    /**
+     * Clear storage if we are logging out
+     *
+     * @returns {boolean} - whether we logged out
+     */
+    function logoutIfNeeded() {
+        const logoutKey = "staticrypt_logout";
+
+        // handle logout through query param
+        const queryParams = new URLSearchParams(window.location.search);
+        if (queryParams.has(logoutKey)) {
+            clearLocalStorage();
+            return true;
+        }
+
+        // handle logout through URL fragment
+        const hash = window.location.hash.substring(1);
+        if (hash.includes(logoutKey)) {
+            clearLocalStorage();
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * To be called on load: check if we want to try to decrypt and replace the HTML with the decrypted content, and
+     * try to do it if needed.
+     *
+     * @returns {Promise<boolean>} true if we derypted and replaced the whole page, false otherwise
+     */
+    async function decryptOnLoadFromRememberMe() {
+        const { rememberDurationInDays } = staticryptConfig;
+        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
+
+        // if we are login out, terminate
+        if (logoutIfNeeded()) {
+            return false;
+        }
+
+        // if there is expiration configured, check if we're not beyond the expiration
+        if (rememberDurationInDays && rememberDurationInDays > 0) {
+            const expiration = localStorage.getItem(rememberExpirationKey),
+                isExpired = expiration && new Date().getTime() > parseInt(expiration);
+
+            if (isExpired) {
+                clearLocalStorage();
+                return false;
+            }
+        }
+
+        const hashedPassword = localStorage.getItem(rememberPassphraseKey);
+
+        if (hashedPassword) {
+            // try to decrypt
+            const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
+
+            // if the decryption is unsuccessful the password might be wrong - silently clear the saved data and let
+            // the user fill the password form again
+            if (!isDecryptionSuccessful) {
+                clearLocalStorage();
+                return false;
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    async function decryptOnLoadFromUrl() {
+        const passwordKey = "staticrypt_pwd";
+        const rememberMeKey = "remember_me";
+
+        // try to get the password from the query param (for backward compatibility - we now want to avoid this method,
+        // since it sends the hashed password to the server which isn't needed)
+        const queryParams = new URLSearchParams(window.location.search);
+        const hashedPasswordQuery = queryParams.get(passwordKey);
+        const rememberMeQuery = queryParams.get(rememberMeKey);
+
+        const urlFragment = window.location.hash.substring(1);
+        // get the password from the url fragment
+        const hashedPasswordRegexMatch = urlFragment.match(new RegExp(passwordKey + "=([^&]*)"));
+        const hashedPasswordFragment = hashedPasswordRegexMatch ? hashedPasswordRegexMatch[1] : null;
+        const rememberMeFragment = urlFragment.includes(rememberMeKey);
+
+        const hashedPassword = hashedPasswordFragment || hashedPasswordQuery;
+        const rememberMe = rememberMeFragment || rememberMeQuery;
+
+        if (hashedPassword) {
+            return handleDecryptionOfPageFromHash(hashedPassword, rememberMe);
+        }
+
+        return false;
+    }
+
+    return exports;
+}
+exports.init = init;
+
+  return exports;
+})());
+            const templateError = "Неверный пароль",
+                templateToggleAltShow = "Show password",
+                templateToggleAltHide = "Hide password",
+                isRememberEnabled = true,
+                staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"28791acb15096173f75165b0e772f0c56ccb2bd4a2f51c1638b4853a6acd2670e087c337946398bf74a4e5d76c67c37a98772b7ea1a25acebeb8fb435c5653f3418b1ce9ec512d2b699da799a0c2761734132ffc99b1e7a37fc2b8869dd717072c31bf8669b06f4678ecf74a03339f696950eb050f35bb8268adacc5b3d1c4350ed2dcc0d0859d998b641dbeba7e3277257b4b7a1727f54892c895d5f2a7f942ab3335e1329e35f41ccba0e8a2884a7b4cddc8a9f9743d08b3e70cadf5f07285480970c552565a17ddeea3a70324ad60268c6f2936d15d762fa6c02add13e3d153ba357cb9f6f51ef487f665cedc67836ba301564ba04ad719c6fbe3309650d0f531f2e4ea5f050ea7bd9bc3aeb7ba1b40653954c8b1b0beea74294e30be7fff8704d1c0e8d90490accd7327d5673ac50aaebc755044dca7d36d74b92537905902043febd9fd17e5091c8e4778277d17e7a73a692da6e1a51d1dc6398eb15162c56fd44e0949b1486c00027d410490757f6059f6dc5d4ff2575d32fa5107fa206adace4b3c34940aeea24f73aea6717bdc2c9725cf3835c6aa00282837f3cf81604d705fb08dbd8c30401551893d02808c27b82379726c7852ca1af2f1f68111f5077735aa8138a8d16617e75fe131ac158bf3a87dee690cacfc53bd589a74cddfff55caa1335083a7f876e50d24b7d4a43f5bcb70d26fb021ef7c871e7ea9b0c43e6d64cf784677687dc366eb206567622a4e9531a01758a4f694d7df674819a31e08259d74923ddeb50eb97bb312744f5ae0582948a44f5b9afaaca2416e2ec5e71b49d383a75d5a821bd28d8af298739f6a3cdc86aacafdb21a08b7c9cb27a81f8d138f104cca3827ec74ca120216676d4961c2ea5e77409dc620dc80c15c2567765a22739d825ef9ace60fd7801c3bb7761cfe47b42cd2605d46ac2577a3bc633bf2158079599cc90c7b00c20424544b6645b19a37d72042dd986ba38aafe024965af702ff027a38f5037e8a7873e883758bd7348996be93d1a47349190bc70bf97526e10ad29748b7b7f2d734c5a0c9da51ebf55c48be6dcd8258ddbc11859a06756f78480bb4095060fa895a1fc6cc633eebbc03a176e3731a4d91f8471acf23f00db721d57a516e0d59cf32f6709e778aea2d339a9c545eae794a3ec1b383c39ccb8b517c30393c11bf565be3ce3d7cd292331c0614b40d2dd0cf58d1e2e253b222e8a17075a43f9f440b32c2a165fddff33a7f666e79acb74dcfcb9aca99d9a670088eb573f7e88b24a0bb322533bce3de39c60ec1f68e984df5f6e4f373548d400d11883ea2375243ae32bcd50e29f73d8eb90a582b362aa33e498235fb2f5a2b82b6e8f9c38a445b3b619b4356da6007cca6c56614b5912d6ec8e15788fc83d1f06a1ed14cddfcbfb2f9b22920548364bb6786c6e9ac1a68a2a7608ae8a709a355e84a257a4326f63ba3e3f614d37353e4d2df780e790b17840d60a3d2b2876ee317e647c3f459ba76d9c029d1fc03aec1f88aa161db289feba41838149563b03f1c1f32c49923b2e4c5b06e57ef8c5c86bc200a9fe5a47c9824c10b341f412882611e49431ce396f6c43193818d9dfd7751877e28f80ec4d1a638738e973ebf0a9db070407049d6582e02395cf596e4e8c91e74d73e13f281493f35e595ff9dbd9e7bed191dd351ba918c3f75029440aeedc9903c8f171814374427b36fb83710c36a5a277b2135525ea3762fa7920429a414493e0154ce105540514beef845d1065b62d840c4a9870524cd42fd24873c1e49d2302195bf8077caa20a8fa1df2d3e30fb027c3f19ae709ea09894f441dae9ee8e27ee9511c08f8a1cf85a3cc723275815691a52ad72b94697f1ba9894e244fd5a17d3e27a068df61f12596fdbd1ea8e716f42bc6a68ff8d55256d0899504895b8f6606aed6b192b7f0e866b2aed155d5321d244cd29f94f35172c6130bd5fb4ef7e479343da2a7c0727769b61974911e794a8cc90358afd1fd4f8f2fa2db0ceb247c491a83dcdc6161e9cd74577ef31015988a008b7f81c65b727941dfe745dab0982182c01e9e0f2139adc8f9036302ac56b98e79b2940474d5b4560a89c8164a012fd41466af6c899f8b97f5c7779973be720d1971d4297f053adee78beb766b3241619e7842b1279efcb1684b88942c7452f316b8f2463352a11a6b1d12f063ec4729b96c0f65010e5d85136f7707b2cef116f06305c5766d8dcda8b11206b0ba404744e666d19a47f58ef3e2032e9ff8246e8cc4150655f2ff014b4869b63c9e1f960c8c77268c8494d8b82412b89a893e135c5888fa0b4aa98e94e567204638a2833b153cf045da41cc0dd0380d79b089252f49ccbe9f4fcfce8960d0f7316237c3891f588f9f68b54d5f39edce31f28c9a28ca0efe6d48ef062373d001f3973ac50774bbfbfd40f880406718275693e8adaaf6c9cc590bc0a8ea34f19a079a5c5fabe58a0f56272ac0536ab6d7392f60f7ae25f0eaf87430b606b6e5fa5fd0a3e7b46a554803307e45e397477fdf3b12d2903ca188f8ad56969fac31de52598b07d42d2d14f2a7dcb0da304f0ce1eaabdbdb4432ef530a5a29932e3973865305e3a2cc34bcffe1284cc9ac86a2a6a6d54eaa831414e7759239da0f6a18d6629deea324980b3cca663110064a85fb11f858a968a4610dfb799c7d57c742780598d17dbec362bf6992122e130779733b4af6b84da929ffe0935e51aa33797c55174e1ee1ecf4c9d80fdb69d68cec1256c731dd308d28da59917a5f041a04986acb45c2f12ff2139f536ee6f1e58e7ac2fd1cd07c29a3f78d42d6c8d59dd69c93f496e0a91bb8b9cde16bccb8967c94dfe79e570fdc396f3185e3bf994c6c85749617fa893037cfab6e567cadd25adcb4cc31b73ed99167dfe2e9dd5d5ede99ce0441ee2e2841cc765aa607e7cb829212eaa4e73920e658d56ae55d0f8c9c145541079ee5fa8d0df2638b41563dece8af3abc8917c8401e4d40d9b8449d46284f13ea57b7ee18c3db888ed2cc4638f9da1eef40b62991ef1eb9a817bfcea4f872204cacb5eaa35fedda24e247c1f90fca35dcdd46cb7f28fcc8dd3780b2fe6b5eacec978e9ac35429f447452a60118f0067d55a61158e79a297861ed266b9166cfd25fba873ce35ca66cedbcd42cbf10f32a05ec04e8e95d1897370db01357fb87fde92a8e17e958e289a9c7c17bcac6cd6b9dd7388a6371d04eefe6e3f5fd73458522e009aa024c0646a85945c461527ff36bbddc29709043017ed81321093ca751474e4a5fd3f5b66f7d6c0b6e66a3317af5a6eecb64632e424de7f100ab43561412c19d0a56682079b30647d529e63ceaaf0624d258730c84eb13c25cbe08d0efccc4643b9ad96fff450b0ca6444e863ac16c1d19830bf8cc39989947a272fa88a23a058ee580dd355e00a772b804b303f7e04b5ad847b4aa5a47ec415cd7825813edf3f9f127e0fecf7ffc4d78ccfa9a0eb2c8a87f88bfa6c7656db1a8fb48417d6efc25b2e10e39521ccc20f419290ee8445bc61764f6ef3d59d981346925bd2f12474ed164296fa9cc250e69c6cce4542b5b2830bff0b2ce172f19ca0577f8fa0a903151d8a91ef02ab6ffd631ff1376776375fc05f0f5a28e52a8f458e115e2ab770cca8e23aecb2543bf764c7c267f3620da19d1d4037f73f65764603d527d6f6d3dbf7dda49fd18620f3c9fbe1259d5baa5c541bc9fa3b138589f80fccd6ea88c4edfeb0229a858f559c47dbf8875d79137b24553e74a564481db8f8ea11684e1509a71b5192a4b97705db9b95847e0d23fbade9e4be03ad6ef8d9c5c90f4edb9e926c99dfb92b25e72ff91e64c79cdef983c60e2bb8181a9878889fde37f74f98fabacf9497f078d76f507b6dcf6d099a839a097de95aea6a49e663fd3e53d97c4dc22f2f0f4f889bcb72733736e9b84ba93a76be60ec4df299979877965355c6a6fa38436b0fcda2878253485cd369731d7dc6023a8d286023a334b9441f64243e524da7bbe27727c68c0297a5d1f285b10d0999a797e1f17255cd5668f5f27f2676cc471349e282f046fa5b4c58314593aa9a680e37e53c9adc17a1238fc81bd93d6f8f07d49512d12f871b349890c9579305091ebcc444a96c3914dcea92ba49b3c0c329a22c11654e1b4b601ebfa7796b72abfae82c15094f700c52cb3759ee6602109968990f113e93a28be1a7f4f2509c3833081691cf16153c5345e49400779b4dd7c52d3d5e0ae137c4dcc6569326dd644e4b807ca1cee563593b1a68dd544b3aaf0e5347931859b1238717c38be5163c7c641b3d69520148ea3f382e2964ea13177259b5948d9ed82b58a2b9f39d7ce144d0ecb5bc2e91812e9cb9760c156fc3978b61a9ad23c315418cf803b8da3fcd4e34eba297ebdabe11f441593e1b53eb7a20430934b1f7a10368db467041af8cf0cafd9c07269bd6c1017bfb348fbf45a0d55e8a9e36c2decd6be627a1d3175a4b3e9b985607968b8d9c0d433eaa185da194815c76e4869c0c3e64310b4a573eebedcf2e2c59b9bbb2b856908b78f61ba4e1dba300b4818e3b6bedc2d5744c12f215b083cbddf309cdf766087720362c9a817ae738a31463c6866cb75c6ce17fe6b8994bc923ed77bf23646704a882db8fcccea7fa75422b05e809413d28f70bdcf9954eeacabcf57b0286448cee728be6887a44939dbb119e61f4d118b74fe9bf21996b1ca25a23b21da6eb4b505340d3b4a5bd94f43df8b7efaa7bc7fbf45290e119ae31a81f87797ef9b25bb0fc46218ca2ee32ec1a364dff84a7566cb239c8fc4d87fbc7c73be4a926bc6b8a01b08fb3d66afadd2119429d0481808d3a21fbca6eeba752eda75bdf0f164edc27cfe924c74234981fa44833598f3850f2df3b00076fd375506e71434c7a42c5dc254c8c68140a49692e858cf60473ace734445cb6b2e26ec1b9f419a87d1488b8faa42ef547b033c3171ac64f430f11bd9ddaca82e53c6c3509346393d8763a4f30aeac5665073b18d1415833c42ea3d0cb14b0ccead79f273a2cfacfce8baec3290cd7eff0de46dfd1626536e2d12baba1bed54cdc91096f61b2e71250bcb7515907c55f15cd5a1df9ead5bf2d8b1a63340dc86df2a0bd2c6bf3b7f4f795489b50a4c03a4dda027af8046f4893412c4ed057ef3c9a203faf002f2b1717ad84de6c4fe403f2cb858f049e76d4de07c9ba84fdb0970626b9a5c0967f11b1c0f36c01f361de1c966b68607900a61701b5ed348f57f4bce2d917770686b13742a85a7d9500fe890ec1268fbf379e06212fb7866333f36aa46bc4820a08556d4428e06af2d7134910fa7bf04af8e46e38d6dc0fbdfe4ed76ed91fb7fd2f5b1f8bbb09a55945d2e205832ee75ad383f956b73fd3401efc7574d627bb3309035f006d9a32cfaa6116f708952697a11bc986afc7b2490650200b7e005696efe9adfeddc318e6e84561b54f9d2bb87587398b36e77e62b39c421b2ce266652facf224c23c9c6f1f38f9e98f7c7d42fce4943e70315b0e079c026984a1ff0edb1496c9a4ca1703b721231b99dfae59d86779f8da9ee5ba842169237bcd2446302bd3f9456860edfb06687dec209d2673b0d363c94ba9d704d6f89274c7ead3ed847d6cf0bc54ef2bb0e3912a92aba50c387f9f9a609395aec5cda6228aeff7df55f06e69d9f020cd39e32c1b1c3860dc67b86dc1da8b27eaa271ef440a369c06b9ad76cf846565d0a3a268ba3d79d337392621dce2dfe6bfce06ab44ddc337a3e0af33716ca60af29e515dd7a5aca6d37aa4dd8ee1494b1f4cf043d53da9a9b22a374c51093304b8f3c5955636f08b41a7326d43a223cbce9477bfcf1743efefb10e24ecdacc466233b7ac8f2de307a848e30f7263241404bdfb8260f8d54ef6588655e178b45237c9d79924928b4c301d57fd3e2b5b6fdd32414366de5934c0324a14d9dd52d39981497460742a54ac11d9921e3190151d4b3049427a875323aca9cce754766ff17420801fdc7301bff3eefdaa08ab2ccf611d425dac358f0bdd8e3502a2c3844182190468fa113ff105f966647af4fb9fe97410f3c06ce6e148081025d44a2b2c5827c8ea5394257ed73631ce060685abe4a3567c18b1c642fe5227344b22e0ad661a3b7a3a71a8002c2ab08aeff3dbf147ddcbb29f55b22ca07419fe20217ebab83a7af2ca7cca5c7e9693647c8161cbe7e0f8b4c998b7d361efc12ad60046451437f09690dd8c728d917f0f4f0a820bfc8b644ed6fe0e67cf2c719c621a638cb11d3881527a7520d32374bdedbba6980a2db36fae7e1b89b9a0f0532e74a4cfac1edb9cf643be7d471aa3cf29759148f34af1cf5dcba78e3b2d10c8b3369ce116b58503f47c73764723c05f3d9f8f7b9e0c91e631732d5cd45b0c51091ecd221a04fdbe8336428c8997bd42d9d0d57aa8e6b7be771216ac432e41db077503179ab877395ed6c2e09541b1e232354e1084f54853ca4284f50e0d808ce6393ef9ca7326914ff13aafe3a184f74292fe343139b3f818e9eb1759b0df48fef9a9666a522efb2d7a9f9d6856b46445218e7ed4a82f257ea32c1d720fac81eccbb93e39860097060d57011fa74162eb2deff6a641caa8e376cf960688bd35bcc35a740b941df205e8c37d3b0f6afeb229bb62271ca287804b7f0dae1603ecfb1685fdd96f4867a1c7d8e1e89c89b76f890f131d3f15b79278206c8bd94ffe410da8f21def30efda00506770f8a1871af7b10b76f5fc5ef877a0e2dbf4c22bb6a20df9ce1aa06b5e4086968647af8a5fdcb8be1246fdef87c381df5b13ca8602a168dd8aa4ccadd6aaf3d3b6914e1eb42090c98876e33c955a35738968b6cf04bd7bfb01fbc64fad30234abb16255195b8973dcac74e3e7b9b81e9866226d125a7ad1c431c1cd58745b7afdbc1cc98b712eac6c8f2346184ddfd9cdd833254f9042be92923f86ef529d9cc63a3c4cf42fbef84d8d3b66bf8a9c623db12155632f1c513492a20632a13adbe617268915ed3ea5c0e25391051951d8cc487ac26a55288c18a1eb47171dfeb59e58efc0c6f7d4ee781a5e11457674ffa2686fbd71795dbc143b6f1dd970a97a33e616c6608f9c2121a88cecd5f8819424d0675dba22e412d13fa3cbd31f6a18a6ba79c19843269be10bead28099e8431cff5dbd6bfd2bc517a3f132a7436a38eac4c5e14aa406dc99e372d583299b80ffcccf1a2b5db64a895dcd0dab3bbda48a435fadcef0f7e2774af01b3de9e3f9a8fb518c8b965e63e2e92c1ccad4c8ab22ed6f3cce35cfe7e6feedfbefa11a55199ed8f89b9441cf88b019495c7c726c46c51463a807c938842675dfc134bfb3d5de823096afd045eba7f38ddb4aa9a14a016ecb32c2c468bea51ea3c993c214a481d2b7aed76d81b3a72ac8e47d4e0b450048c11983b8064a4223e66fad9fcc03ce4875d0480c1622bf769bd285b90f9aaa2758d71523715071467143fec6d01dd7800644eadfae5c8d8232a24a08444e703d5489633be10189581893884e9dc122d44c3ce2b5ecffa97e35bf0832e2df87653521c1f7daea84aa304415b0492f3cce923f1881428ca45cd46333ed524d51f039268979caefee9a2be7d685cc34d0f50fe5072d3fb7aba3076562c9adc80bed3a3abcd0ad35b028499621d37ecc76405235afa90ac8432351f8f5800d3d7055d362020575c5f9e44148a9147443995d327680736b400cc16f15af3992e11a10292a399f364c5613d5161406231ccf01d6076287e2da13c25022c5f822d20c3af21a2f3769a995ffd40bb81a4e27c9aedbb9478dc71cec7f1ac8d674209481329fcacc67e56d4866042b62d777839d9653f5a9d72bd9ac9f539892325e32696afeca0cb3b0c5794a165b325730dc02cf0def379a4d57fd239449f8c25891e2422b03da7e4d51b65c2af42c41c077b1d740baa1869b5e1a0589f5401e6bbdb069781f0dd008ff4d3fc61a9fd5ab9350a9b6551200a1616467aca6d112038594f054cca7bd1f66bf20ebdfe3d2d6547d63aeb656fed2fa1408e56e417649d03679bec4ce5d5e27d3342913ff4a403a8c55846f601cb42caa471d5a55a0ad073b6b25c8c72cb94b3fa831f7d4095b40548cb6ef2f5be1cf2ad0fcf0077e1dce5fa0e5afae30bf9e6bd98b93f3b48a5f9f35b8c1a6126f34885d30cd81f64691d3eaf14a775a1b6dd841408bfd7e5b45b7a566a321f1a7b56450183d11e12f833f8b6b7a64a547422dfeca266dad768cb50ae0ca718a731e5aead17dfcaaf3808b33fbeae906b5040cda9be7ffdbe3ba8c436c32cebba4560aff86fe39adaa92a544ed2cbc4b0b2cb3d129a2960a276d0a9d545790e3fc1ea4a0c98d57f2fb5b1562c8f322c40819220d64f9eee718df9b6059444e5bc3bd8af713ee364b7371051ae7d03f384730dc349ec06f10e8a8d4238faad816df1b94d762d7af3286f5ba7a6e6cc5062760fa91e9021e7796ca6fe8ae2ea6b42a02ecd27705fea8005438b8a7f18ada6c57d5389068977d763c3b5190ef4dc72a3e74e1c78776012c4b341ec4e5b70f1ca310f6acef6e6eb0e48c05568c2ec4a27348e063a22a4a66ea48b21d70dd1b962b8e2c3fc7941b82b5f02ca375d1d8e732da8773954964392949f53e084ffb58863adf771385eec4c2ec3b7d3922e1a32cde8fc53ecfbe2127d64b4fc678200727ec9ac58c039061ff7e7681e7d76f232ba98d97a50e0f00ae97ed85f4d27c9fedea6bf0b178fbf02a783a55cda00f4bcf22574531fec2e2254033d1c1127701a16395d3ad10691adac0062f2172a36317d53a83a455e8cf6ab8c53b22845704d8189a81eecc21a12de13bff18921ac4ea50cfd920363476b67fb9c4bcaf30ea5c9c8c6ffcebbc2cbdad4796b5db689ca58e40a5d7fb1cee4331d06406369090cff53534ca4ce6e15c64791e45188ce89a614362a0389bf6c1fcd5c445a7284e63f21c633006cd3aae650551dd5ad2f338ee371e25701b05211ff2a495ad197e12134de706e0720200941743513d31de3e5dedc6429e25b544caf50a5bc555c1638b19246fb8fe552bef22732d971fec555517a0ef8f6f2f089594d1e4f6f535497320f0429e4aa412a5c15a6b9f6a7b32e4a4eccd827a659b038e5553bee35173c8cd41ba0d53aea11d0bfd6cb3b7c23fce9c950bf2ec56499d83e081be2920b913430df9a398355cfe70cafb209de2a6af62455f6a80579a16192df0ad1f20891b3b274f2f672bcb75c5ea68de04c4204b929c21612c5a31204816107eb4e71d2034f425f5e76b8b87b23538ee92521728141425816dff9d93c8b1824627d4845dc1e3ff72d5f80f0ae7e8292a24e1b27595beb5d4d2099f6dfe210f06504aec78f1507ef272d5baf9603c41075c7610a29ab8fa1379d84e05206013fd873fa3269d4ff5cb2d0c4cf7e98d21596ee5cab71f3daf8fef27fe454abddbf8a9b3fa833c415fc9ab3835affefe02d630ff3b62b520abf554f725f59ce756140400c6351aa328b33501409898bb5d9df73f1ac2632b90402fa3ae4253a886fc5edd91e875a600a0717575e1eb0971e06e730a6b9191f59cf957020b610dbb1f957edcca28f4a2f20b01ca06aa0e4f0061a4b700fe34c12528eb86daed96959d85b7ad998254083520aa7e6b93c7fe3ea4fdd0b94829d84433403593ed6a2afd41163370e4adf12f8f4e8e55a8d7376ab86b587049ca5f589efa8db023d9e4246d81d0412048dd45d72facf178174e26d2cfd16635674398a4c3fae386a630bc296ebabda7aa005597f05dd4ac3bb0e43cd5da557d7cdaab10cfb73cbb6f2b962436cd99a3349936ea50bfe8edc27c2f7d598424012d030c72a9ad17be4d5d0b1ea111db4f2f923a6527500c8acd82d3938bc01474a07ba25bf125dfcc1a3dbeeeb7193a426f1bac07e106fa828d6d01a98a3774ae8e4b18700d112ef686e802729138b91f5f9c7ef0598b46bcd90a240c7df1b61d8ccc08fc9cf3e41c9e2013b8557b8a0148e709c7f01f9efeeec39e732bcba1a6bb48f8fe5180e8da2d85c2ba1d3a00ba3f19f935faa28a947733e5d165fb5b4586d76e194fef711ee0f843de8dce355aa01c7eb8331cfcaaf9580dda92fd5e6293fcffc7c66c8700367d6790bfe2ab7eca696bfce39586e6e406a4630b204555b9fe860f45b37fc992042a66759f3e9d3fa3b7c9ca1682a105468fc5b7dc94cb3ee348ce9006900e2e99091e4830c9b0e481d34e90152e0893f11aee910b0ddd5b63cf5f6bcc74e9dd7b823ae5952f54d2f8546021919540b7dee149331f2bd7ce4e5395b367c95586a075b8644c6bc1214f5240af09dc3ad9646ea29ffa7e6d248a65bb0be5f7f790207d1bdd3f67f1075ef7a74188558e3eee32d7992637d28c7ed0ebc97e61ed822bfbeb896649b5995a16eabaf0a2a9d57248bb0ba3956b84c2e9a8238e373da9ca4313084b1e8391b371796969a8dd4daf9183b008eb2aef7a0c0e6eb6927b980e948b4d013ae4c957235028ab45dcfcb0d26b8a97fa3f121d9e2b4f57136cf22958f4dcc56b010d95b0dcb7cd056f7c5c7900f2473919e27a312256a036b316f909191bf9a2b787ced3f6264c4a40f1d81a84aa1738b7053fd814966dd3cfb5b60be5451b2c39d981a5b3f244c2d962db95c0780a92e8d64c19d744d0f736577dcca026f01fdd7628f01956da0e33f8488d9ec38d40c9b8048ae1511b707a85d24aac47048edecdab0a27ebdb464bf592bfa34bae6d53b6e28d3dc555c8388a917de2dab7ee2eecd763cc565e15fc8ace70a77b87553fa024cf44497f9ec392b3e79071bca757f7c492226e220956dbd24f18f307bf135e27781d6188b654a5cae25e7f61d93ada61d4ab0c41df07041cbede0b6e2d81976f800d40a1f69a63ea7349e74230d51fb2d5dea0a90e5d5e67504b8bfbf55377e1a957ff5e774bcea319fcb057eeaeb1704fbad0ba72f277d6f911ad476a6347f93ea97ff351bd5e432dcf19f3eb1a10693cc6ca8d65d63fab167a1d6e530944075792d7942dd12b5184f4a61d82d5599f4df96eed0f1d214849ccda3188300b50d958ccbb6c28a2cc0fef4587b75a11d2fe45e6dc0a8d0b7bf94d8ce7b869c814a81264ce6fcfc7fe10fb64185ec9c00124f54bbe577bf2d694c58b739b2fd79a5c01a11bba73320d4405296d2ae28f7b3e19f1ecf5f236638929d00a8969630d2ef13b5b94d9639bbb134bd96801f8252b4605d3c1cd924c4924ca67c7d6e777e08c300a67cc1186e1cb8b17d48a9c3d547adc96702361cdbf87082670112d458b79f8ecf1be6d423b2a468956a3fde416fa6c0afa2c02a4ba032d1deae02224aae0f6c88d3dd332a63f5871858fbe9c8e884ddc32ac60ba07e33f18dc465c30ab4aaf6084cd44993430addc9a4636c63803854dd0618f71d9effcdfe23038ad8a10226940bf79f2578f0e33b9e2ba1ae21f8e9f80f736a64208de0a08ffd508b3fc2e850d50d333033ab21d571e66190c92d399c34b0322f4128e49e4e8fd0d7aaa2d0b6c361e9608b7e605578fabc2b8fee5a89b60826925607ac136750405443759b5b9e65b36f252bf04f5299bbda710a65ac751d173fcd37fb0b3774e3ab425cc297462e91506673769e24321f6b6922c8ae4c05b35eafdd158b11ae54ebe26d43b8bfb241614c0d5098fe2ca364144b0396f4450a378bcb6c13967506b53c8d9e384f831fcfeca87a0b50e77f9232929dc5ab42ce54daa50cddde9de05f6022cc6a7ad51adf9b336108350be80f6d4346be5b9c8031a1b21777bd530931dc8cb5adc7731172ec1ea14aa22e5478f98e561d87b96c453bcfd23f97abbec156ce50a165a8be740a1e7ac2dad10c21955f5bb25670744f785ca3fb0c97dd5130d7f7fffdbeb58991e1a805db71eb86e77826d16879fd9793534950265cdea528949d5d1361e82ba870756a5f36b11e7916f94d1f22b4494596663f35e0dc99f58bcd02d4a1b5bbce4efb4f8062fe6bfd3761cf16c262ff12bec4499f3cdda7274eb5ad31e17fb34a3ed4eadc37bb9ff7fca9cc751f147e5aeb714990e33d8c460b0c1b6ca19864c7dc7c635b73e44b5ba0127847329ad04836ab12326ec07a6de36db994ac500e526d0b36a02513328e0eb9b0073c22ab5b59e8ada6e7189a05d5d10aac51fbb1b21a4267101be81f1a80ec36cafea3a45c3f76ae5b01380e42f4193d94dfe01bdbd9109233741cbd83eaa7953019889630270f64355fb0ae25822a737e3fa5786f0adfbe9055ac3dd350f00ac62490af2a8b612397427bcb98449a49b2a206bbd1323e73388a79830e29241ab17710162545f73527ba7a505efa0255c5f8490116f3ce5ac2e8bb418dea9fd59ac2004754d1fa8d381a3b66b519cb0bb3c9374281e00e23f1f364cd0b68641e2e2ec1e6cecfd4efc41312e6870fdab3b046363d54b6eda6498799908386182f074d91c027de6117cd275a5d83d8d4892b6396866936ea107d4664306fac69b8338b91da8d5614dd7597e6baf75407f1bb6707679aabf0d7edacb0f03e0cd6b4aa595918d01491149c98837fa02841837539ba96c0e7fc8b70cce0a55942d6d1a8aaa669a9ae316cfe7037b662ff6bb9d5e0be8e3568d3599481f34a498e989245ecf241f655609cfe6b16cfd8f725268c42d459cb6a881cd1b62ec8b6e4b0ef4e9381a8c075c54d4ca7c97acb3ccc1032444406882e8883dc7699c478a6c69c30eb1acfa606cd2bb2c9860c4222e2f4db3f054120218f4261923373ffcdd7f66d062d32861e355475a0e323bf1c89b49e7011078ad2d53820b237069735e429cfa49e70e3c5b1caa26e4e2763ac50f9f2280c0c700ff2bb293a6408d873c1553b0b4367e867f64c48e1bbc0f1f119ba0fcbf80520d1a61a56ccba546689ef8d25ba528638ed049fc393117e5ffdb181271867e6702c1f15e94f0f13649483ebf64378dd5b7232b4f18a76756c2d19076d6c52744254f855cccc3327c1e2187b0e08cba861d50c5f72c2ac771bc99b6c66bddab8ad8ec7fcd71a6a6ba0b9af3dfbc688fe63efb2e77dd63767543f9625bb770b7181e16ce9a8624e72ec2799a20b340a2052bfaeb5ca0825c3ec58c99720b0af64d706f9ca30d58e7693a2a9884fdd4180b347172809eecafcbc1849f7e355114c3ca8c22bb698b5de7cdf3915e2210310b67346e8d0c2a748944ac6ad478ba37cd845d8245f12c6bdd179d936afd271843e0ebfdde0b858a5a29213e4c77f5b0290a1feadd54f5b81fa59cd85705ef1a389a9bbf0cde840720b5462c0d8d43d84209445eee5535fd676b24399210050ff18b98da352c8c327d5ad0cfaa9400753d26f22f71dd6f950a2760b289e2648c0a174a88723bf505469864643b8eb844415520b3958be6e510a936ba2c0483fbb0c2b2166e649f2837034a9cf0c9514f7ece3d94565da8cf2eed6713f8fe63a2cc3a5345bd664bea66d7c12bb61516448d8df335afddfc0b0a4d5140a871d5f1749da40bd301a5ca78b2c05d413e44fe1b9d71ccde02d4621fe9cb0bcaafb180d8eb0aeea35867644f18b613949abca58a552a49515150181bbd25b6b56e7da95a47b2e53fe60946f565e96455bfd5efe3660a4cc691e8e113be8d349ee4748f8a48e809f45c0f2fc1fa8c8aef10c6b8f470cc3723ce5c40145402465544e4a85a40974efaedcb5f31ecc89d323f67d233255915d125ffc18b6c84052a19893dc61ca4fec5112514409971a5bf82ae663fea7765b00a7257931e638cd396976d12ccf67ae89c68444c58a5b605c1608facac9fa0a59c8f162141a0b7672ad00b7389061c6ba70255ba961088a0c863bdbdb04d750f269fff8dc2c72dd91e8ef2e49115a86e2aec8a2e2cfcd1600ee0823c82d5f22b683c4698bc8fd9753e11aa8d4ddb932359e98b18673b66a943e63a21393c9da5f66e60ee04c7097be5bcff0e18e7b7be464c7f5b2a518ae67bcba71ce166a02e6ef1b87027b28d91b00e0db33efefe4d88484101e0b9307589f006acd4b4bdc5bed1bbc52506e76e22674bc16d8ac1a83cb08db09c7eb1ab6321ca94665810c91fa45a994aedf5eba9a151a0df1de9458caea2b1ed8a9265255bb527ca4b7aacfb477328b10190474c54c91230f24f2197ab093b250054a10b032e554908224a1f41b9fa86c9616e31dd2f709384992e8ff0035dd342dd7a720904c6202d88b7e8907618d3d496814b80a3b2e4099ac408c0792c0e2427a98c1ab17683425f32f7497823ad2ae8beaa14ec6dfe73c51b0dde0ad0696a2f7f4358ae2e425f5fb561d1f251c26f8091a79502f5e2ad05557a16fd9d9b37482c6fed491de91d9c21d25aee51a52a2a4f1c99622f8fc2bba20056ec682947a3a45fb1667e8a69002ead28b9ae4f0735793e6083651dfe9d92cf37eb5218d6cc7c53a3bb771433436374249e7d7e39978df2134a340f791996bc9b21576abcfb89a46c34781ebb087e80cbc0da466cb71e4dec4c62e88e4a9616360f401be0870d7479d451119c19637da508f50e19f846d32074c0329338d4a039ee9af0af3dcfebfa747eddacfb697b1590fde536ea694f6eff6900f7b5a4e2609e2008db2b50d96df9e93f1d6ea2b7134ecb7a15c2cb998c3bcbf1d7ce4e0880004f02b2dee9b77c2c36864e9c618f41702ca3ce86bf14838c8b65d6749e35e5f7431864ea8554a61b9cd586bba8ac5c64d39c12fd5534e23ebe1020583a5005ae9e9350f2f8f18179995727e14e4b89d7d8f2d202405130baba644563453beb9c05232f954999a75e5cdda3791a63495023a40e8193b4b77fb7ef24611246e064a24ebaaecab70c808a064529e7eac7fe9da2f2964ace4a540f3b092feb5d76707c53e3a4d8055f0170fbe0f1cd4f2ed4a9096471e52234207e31af6a35136642ab9f7144173e5708d92a0d38cb42b23255032f1412b7e9416700c23ab44da4028a5399826f7a4c407f0f297fa17357194e9f22e355c59c09b41d16efbea17cc7581e24cfe9d1cea21944ebe14e605656885c470ccdc67ec68cac99d37ea27d62cb7dbabea4c9a25fb5333b70f5302ef1a86bdca8465b4e66bae5a92217a102013cb187a60de48fca8a2dc465684fb6e8c342453985fa456cfad93be970b1781fd1f1ac5dad55508c1de0b1aa68c500139ea1541b3c953e1c650b46384b1dfa428c0939c55c3537061436f95f750828f4f914d74d9c320c900c6229f4554f30b67e7324f38e00b732362439e4cd5b030ccb18a2e26fbe78e52fdc28ceb8bf000776ffaae4e53267af13dd68dd40add9db69bb329928aa097cc1db01a2c1276c124dbf8c3dcda863f55bc080d53348919d72337a4c084cea524c54f87ed18b4ecde37a1e329d6d4e78a6847082485906bf986680fa9c193ade16e557cbd0ed03b7ab2f08a6f6aebc9751930859406ed54dd87eb9c41b236abebdf23c35a650e82700bb30bd023c231e3127875b6e4492ca5bf1a3c669eb47aa8f3ca9e97048f95ce0d9c99f75867e6d217a400fd798846dc89b20af005b4aed379ad775299b5f5f544905e1a0f80fe2ee3c40466db7c66b2a631fcac4f30fd25ed44caed3b4110407e558b66954a58e703e149bd78536be97cfccdfcf1103ded79aca63c09827c627cc0b61c4f8fb8f385e3aed68c7db5f86dda91cd0d2765b4da28af0f84724fdc3cde3a628f255055b6247399b253bd3777cb33f4f8161e372aa86d1d913b7e74792dd6af5328df7a3458db08720978cf845436e89d1cea35171ef28f673f0645fa632bdc540ccf0040f9855c54d2a363416064ecb8e48b6b52b227c8df48c913bf397e2eeb493589b49720eb0d6b02f8e812a2281bb2ad69c20b478309ce21ffd176b2cc2b0cc4c2b9d2f553e710da2939fd9b87cbfb2fb3fb1bce75a9fd9c537c2edba4c4347cdd7e245006b2f43f70d8e510357b8f4b4af9748ea246b31826019988cf5668745299b17b8dbb490b6fa778dc1f5cf7b1d7ad54001535f6aa5115af4f650d9f348a7f539309c8e1693a78b2f2c0deb7cf64f8b4cc1c286da51aadebaa549d1d35526d61bd4bc4c52c9b0887a89c0a86abcfcae1931af477b35c06091007ebe57d86a4c244fb7746d1b4aaa72b7d7b6e58a74133fcab7a5bde93b0f305cc71ef219f00a1419f81c3756ade3969a79052b6e2adb2c489f66156e0d31b181b2d49073e80f0d57f0736fa3bc557b11c089dd3809c2f47569ff705d3d4b0e02b7eb90f50a2a9aae017f135eed534d9d6d8b3c4fe5c2f7b49470aa98e79eeab3b80fecf128b341866858b1b7f9c2c114165b72c0797de9453dc1e4f73317197b08c1cdd3c6889d81a1613cc5afd854b7cc64e4700898098eba2c4bfb3155b0e757375f8f4e41dada054fa0ef0bc0219218946afbd523b87219ab02be739495e88e608adcfbda70d445a35bdfa88d8316bdb2cd828f557c92a1c8558e1263979e4c16fad5d14fa8db77e0b0c37e47532c44e76042fa728dbf6fc6005123e8be63d69405ec16375c1a78272ee7ddb48433ca6d021b627fd4c0e1e3c184693be8e556b0b385e15774a2507df43d68ced069e7bcd34abbe2f5c5adabde0c72aed644fb8caba27766a5da3088c6345b3ef65ecb2c69f0c09f69602fe227caa929d40adac1eb523c79a00d0c67c3b7a38b346c3029710bb55cf9e7e1f58d42f624a2e1f8534c690f26d51e9d1f029e2895cc1bde64e16f1fbe9f399a0e7906f9828c4d2e3d3627391df2e914d5817f961b252121501ddaf5d18ef472af43014083e3a26e143798677542718509458f1bf3de9ed1a456bd6fce143ae9fb81f63866b28e0647e81e785266145e4f5fa4d458c560a79f1e895f61c99abbc84898b8fff02e8e0264abd21cac86ad969bdd4b47db14f5c92a01b2e77464dd0e89bead43291f6ca3096f85eb54496241808ae04870e9734a74c36cd94ab284e449cd3bf75e3f5748b9a17580226d090d633e7251d7249805dc1812fd92584290ea178161580ae960cf2d05c591b5a2aa4c820f9acbb227988b0ebf99d08dd3618bca1058b4b72becaddbec68bb9faec966eca239d2e90b6ea6e262f23cf24645fd8d13ba543b21e42cfb293caf0be27589cef8966b9e4573dc1b345a5d40093e78e28fdef6f8f40af8215ebaca7e6011499da74715e4da7f75a4b2ee313184fc7d90573c2fae32fa6e2041b370358b20d8350e602e19e2ad81d73e11a87b801c1e21f33c5bba5ca0d7c1f4d403b193b4a2567c899635713d5ca313073ef40e66e590e398435f5dad5742df137abe2db0b6a3831d30ded82603b7689f371e30cb602a4ab803ab3e98b3c13393ea67f81242691450fa5a8fa1afe478425484bff71812a693b3fcf4fbe9fb22b66d2eb88e950375ac807a1ea2360563814145735c0e916df8c7e38f547ed3631b40a63dcd5b2f8498bcb2d3217dde91db9e580fc12dd2795fc2a59ec0f55ba57cd21c1283462f7937044fda47b0e75a0187d3555a1dafb6c87f28118b2ba9590d55691cd0d33fc56d150c90e35bbd5fa60a515f4861dbe979314d2b35599970f3f7295b1f80875fae28351f52048925f9fc622765c37f4d28e1f6f5648b1f5b2829dff1f86d25be15905ca516e652d41b91a6a04ecde6a57e63f157edb957b5892c3acaec3cd22c825272e2983f370581a13ca67f4a5728148423a504f4c7cb996ceb31987deeb3aad6b623d4431db97a2cf77665453652e909c432b34f0bc8e21be2c8fc1353447ff93945bb936fe726503ea44d5e1b82cde84dcca23ca5dd99cb3e021d8abc10c44c20722eb70259259beee4fd86b5ff7d8c5889e04b3fa21117018ea88dbda190dfc5d9928d8a43cbcb070ac26af8eeb69ced907cc5afa933bd7117bc491069560169cdd8f05257f34777c930a5a87bf891ca4ea59707807a6b46625d4e268e58bc39c258d58686bfd80053fcbcd95c082862edcceb82d025ca29548a166f56abaa0b6ff30fc17de9b930372c3d027221347f1ead9a72eb05fe2cc9ea0be60765ae04f2bc1ab480b8da7ad1579facc778c31c1ab4c65e984d0c835fdaa4139a22d1f67e6db45dab8f6da5ece5873905abd67022c2da91f88e59511381086863b58b338b3804d631eed9184550fbcd66c4a7649b3cf198c16ab8869c7b6a7ccbe506d87cfbd138ad7e63b8782c8bb7f6f21744a50037c4e60d3fff5e19effcbe901afe71a8d4d5ed9c829c67e4814986751b9a210ebc609c015227996559f849ff138cbef65c107046731d1ae2f7fc71939f0316e5bfc5e1a518bfff07571e34235ceb33c365a62f56d1cbd4d3e1e69ad41d5a82dc8cc0e0ee97a805e508d07c858724818c6d97057ed433d42650d5690c6f5a925e31d5f2a5759e7cb753672ae0ac9cc00859133eb611e6d0f4dfdf3f97b2e260240c79877eedaf3f7e8ebad6ec6d0b8628a82724334d1b48e4774bd328b9c7ef71c7b8bfd3423f8c3912e7852634047cb7b94d73a139fd4eca254a363d976b0ddfbab706863b72a2eb3e8a0707c1416b6ff521fd1025921e8d0b65d35d27b2a4ff3c14582e12975c1a5aeacfe64fbde5d7861b5fe6e63f25b160ca7a4e997c577b5621d2f486c066c548e261a0e5e71bb380483b1b6f1f7b0f152facb69ef376dfb943a1f78cdc7168ea48a3f1e2a49eabcbff0e859328aebe2fe7d9e564571069927653697de2b280f288f7cefd5dc4ef125630a20dfc4105a88cdbc23fc650cb22a14b9022c438bd01de81f11dcb5c15062327b67e835c031f1d74809517dbd5a52f04835269bec16c55ef271c173c40f9cb1cb49487b9e5d64bd3458f7a0453673340ce43aed580e92a9c9e1c53d7794efc0f9fb73fdc88ba084f9a770440c3d9e6691cdcfc205d3dd573fed52dae563ce57eae87703bce8d1d2e289ed7f4e935e4c4e4803f7dfe84bef7628e2d55d395a07ab4b768f5ef0329263f53e5f0ca18957b45b1889fc2c788560bab1b5110682c16c0171f454f69e9b60513cea8911b960816a428cbcde631d9a16629f66912bf714304e5d1e33ed5ad2cf2d0a477d6969554e6b0953bb900e9c66c25ca4cd56f5d4ce6e915ab2b061bdcc37bf2aac917698da27b9790168a9ace2f2d4bb3da88e9159838d14395709e256cb9c656bc25f1db64867d3c45d7600cbde4278c3afaeda6e7d3c3b005f4a03278948b3126aa325a6405db1ffc0d1d1d7f4b851d507471537244b7e927af06bfc7171f429ea1a170a56094e9721cc30898d07e049b0bd9d52e4e529ead192e63dc720011e1e2758f9803e24a90f67d8adcf66f8e64d15a2d566830cf1281972d9ae8777469195837216ccc30d7b652ea24da3f778abde67820349d149b4f79bd2b20332cfcda92ca8334f0b689de72c771dbfdc83c68523ae766ab83ddf85f58fe82b548c5e25c44ac59f890c571ff4acd217433aa5ffc2540e21075df1d6fcff7e9bf5d2a7ded48682b8d60589e5cbf8673f517542fec80771e1c2a55240b3918ad5adf73f3be30280f04b95b6c62db5e11e720759e19ebe29077955a45fa3bbc12c8f49f7707b6f10b5d665297e9075decf4aa6196e26a5b57a3b3596e658db7cd3a9fbbb6f34e5c56f12c3b9af35ceca027441c90a5f7f7a1d30f904b3fc6eae005ee26ad33eeb24c0a81095d617bfa94d0d29d8a499c936c2b54619f0fef26b034c50849093aa9409d82dc3cfdb77b5757b9654b1d4131b682f5d1f404ed4ecfdab7638664529a0c0ca49f7a94c6ff5e40c39dc9147a64ec4b4fbdc6cc6a55eb74d4b63df45cdb3362af20e7652880a6e212937a0a3fafb9b3dd825aa08aa14e2ef0d8b4dcc9ad7b9396677ed7d51a9e2286ff46835148df0c38ec6a05381c8c3fb37c2a0b7c82da9712056d4ef95a9c2812d7836a5022e38179f8192cc87a4bfc7f5f96271652f588d57b0fe64cc8e19878ad6bb594cd25b919369601c26b291f73a4e00681652dc8a91f40bdff3aea2d83a140aa10f50f3234e6f2b99de417b8791e21b495fc9e0d770f4daea2c8420766f87b1301bbb51604137293c46c45c826b3fd7f45f1344c6fd172fdd4ff527828065a28e8216dd94853fef83504e8f132320ea5393068ace0d670cbe9eae0a0a05c0d3e77d3227868f3f629975a89a77fa4180d19a511f0846bb8924d15bfddb6989b6c2edfa1b1d0f711cdcd77e6154f751f00a0705fb14490ead27ab922b9e7e374d29c544d2c20a68e7c178d65d4f70725476100cb2826bccc85556ed9d9adce9e07995b3dba2c61e194651b84f2adf1c355e04110d43fc46459201d4344a92d3c0a2973424ffe6f9ab7fcebee9956c3429069ebc305a3c9a5bdece935fa928e202a94ce2409828be6854ff5846bdb42dd8aa8a1bcaf7678d8f12f0407e3e30509df4ee32d80fd4bb972392fd32f58687b31923beda36545bdcbfa8a7f8fdb5e144f7575c9b060dc2f073bb66d45d1d87525f490c300c1b783d9f2a7b67a370f7bbc8b4e56f74d9015a2cf2ae851b14474c94ad5c56750692571e54d33c7a427c2341db4c57f8c62a06d986de9d0f557df9ef83b97ec4738035c9e9ab0f710c41f79ae04c30f358c95fa62951b14d8469bf5df4c75226399e127319434a00ffbec4e5f234e3b6e575dc2d0db45936dc89da7532d1ec26f162e1eec93fd3088fbe3069c4a1ffb08009408992ad7b2b3077ebe91ae1510f7b54c230955c46dd8126b3671aabc2ed1408544d2dfdddf44f0c0b96e023a672ea0a0113784d60894799d9d20d6aa14662d842923d46d4ce2b98ea213b7cc5c3e660e6705df1207f1b3ec33ea6590c3f3dd805b3ae8b283902b31b77b6bdaf1e7458b71062225f94ac0bb898dcce7373c9c6c222bef626b9f03b3304ede2f018207e480f97dca4e026c099b415e82e9836619032187aec11c9921e79b23e772a499b598186f77cfce69eaa846a4fda7a89d72e1731dd92f7af595cddf7b42e666ae3aaddb7cb747a17c320663ac2957592886f7a32371a5155de82fe0130cc6fb1335ce21e4987a304e6233cdce2c09de5515c91e51642f2fbee039f120f82957e214f2641730b874cda899202e7a6a21b80751f11fdc8816ce8152160598142b90169d98210374dbbae87c7dfa8c217569798a9ce72b35e8ad5d96982b6baf96468eb410340bdf523f14a82ba9133a08f6425a6228bad258de4ac198ce407c249acd1108e572bd193abc1d4a9be522a5bb73f9346a16121b879e8621c711e1a867db2f68e0d4232305361474b86341649f185f304b15a5d3f22d4872469494b4c33adb697f3b5c27a02eaca2ff59bd7369df1640e107fddd9612dfea737ceb5b3b1d3f6b50d5e4b72b2f4b6c8c6b0acb8ce047ce22423aa43dbb8f233a15c7c9b8f07becad4d32807127ebcf8e51a352344a45716aaa14929740fb40fe090da369d749f19b80e0d5d8e58aeef119120904062aec6450133fb3b7fb69ca3dfbb018340b96b2b3408e4dbee19b7fd5ac66e06e5e06fb38f451bc3ed306c9cf9b163fd92c35a4db1653b3ed74adb11fd7486e6bb7fbdcda912eba177db2fcafdc038d7bb546f37a85bca57d6a4ccaeb0ce5ced25298838de0cb7be37b12ee363215c3fd75ac163419321fbfd3d0db7811216a8ec0234bc21db9d828ce15c8c8d8e1839415503b1d21abe4f07ce3c7fce3388573c0eb7af8b7b55ec41ee93c01a0a1559b51e5a6227b2ce0ccef5ae82be280f2604d066ff8c2975fcc3260f458936448a480f6e3cfd2d8e996076cae4a2f49aab71a2d2aa0e4bf55464171ab1dc44f10b9da20830b9d2a8115721c320a4911c56dcf9789ab4476ed2ad7d87acbc20260078e7f01202ef250b253cc467636bc1024df5c911fb969d39abb64ae1d61061ef4f698185eb3c3a16c24853a3c7f8f2bf7baca919f7436f4b4d165a65b74ca0e0e6294280fb8c07a17cceb50bdc1780f2f56ac3b2c91e969fb84e3264cc84935641f8ac69916a4b05c84a04ea0a399123b07ddcaa0961bb90b4357b3a9b9eb7a752b28576bd13209b79acc4d8e0cdafae6e9aa50805c163fee715007e7a8f304eec1a9cb25dfba430ba45cd9e14d3fd40592efb90d377048efe3c162d2f3d020408a83fd898ada4e8b0540e6d16ac00e74bab3c9aed5314cb267e89cf428d76c41853c294c69ce79938c673e14250351fad737714aa61ab9597ad2d561214f1e12d0e10140862722281c338a833adac6969049833d325b54bf4563274c1f2443002e5cfbbfeebe5e6724972971cf2c62810b58300265136659afe572b4d0a4a3c536f20a661bfaa53d5c55e9524c4a157d8504190194e7a2c0c18875de53c7ad2f2ebc7e164fe6937e59cbf14370745de65c13e5556a65abea447aac8bad31209f7dda12b83b4cb25370bab6b7b1e8c46756ad780cff17bd2b4e68058a0625419f660baab77a7e393f0518ddec956b958be0bc312edcfe83ffcaf23b05c7e12ee700f4d44dd759443567094639d42d5719e6b4f8c2f5b7af82b1b247f372bef2d855b62f8b54d69373d03c10caa2343020618021b9534dbdac70d698b5bf53c5b9f28fecc976e858ddc485dda45721e11c6d5069d6c2cf7df03e7a7e2a55aa15029a5328b5f42cc48ab03b6f38d55df0f796e2cabeffd12e813e353d908a6232142f1f0a62138da49314befd68f0c0f4342e7bcb4cace571cf5b215399fab666007259f67f280560d584397e087e4504776c8d36f502f30d365208e18961931ef6fb6e0928c2b2b9f54549d2dcb98afcc39ef138e4e732577c221852bbb160ef4b8cfc82ae010111aa5d8a2592cb52bba9b5284a3070c70e16e1f53be219888322f9dd9b0e3fe5f9acc3e84e4a08d1e8592a5c772887c2fe43be3064eeba8d7db6a907689b799d349bcf3cddf52c33f6f4f37c6e5cb1c86e45af71bc2721e33728c4b15a6f7c1c0dbb781e417f4a08226fd70fa57a6dcb740d0a0dd168c333211133e255cd5ce9bffbf6bb568a5c5a7b291d22879606335a23a68d4d5e4897e07f8ca901b88273c2809855ad77547066b7ed4b36306473c652ff28c89215dd8aa162f1564ad797a44bfe26aca6e6b69d2eec0392c500084f56cabc0fcb75ff922ce0bb20feb09d41cba056a5780a7e40f2f0775fcc278bf60a9bfaaaacf16d603d661a076f94fa117f51dbb17ea735941ec084c3d543b6030fb514f5cf37dc99588b698cc437104b1beb34a6c8ecf0a357e8b8c16090a492492bb784f366faf6ae4f2c030aaf21ce9d5b32de9767212d910ebffb6a9c2e301c54a9a1c7ee1d7453428831aa27f8d2bc19f2c68b5e62a59ecbde32ffd5edb711151aee3b15ec42c57581494351503f212702f2cbfb94d58d7581081a88767903aa497022d46c31e895fb54e493b701c4617c3bef18260d0e4fb181c875edb34831e11d30f44fa924fe0bdb200593ecbf710473affc9b6886d1cdc6ca09d55f1747b82c050ef534419c36bc25832862f733231d19b8545d8de7dfdb5b221a9d80d09d272a6757e099da2dc1d88e45698cff87dd5a89d8c32b59a9658bd4cc4eafd9a3f1a5861923c3fb755da710877a5c136f8d486adb452d3b2600600079d3feb2f30863f38fc351c452b57fcd95f51547e4c371b89029c22e3bda868616961e2f386bff863269fec818f4a41a74777a28b7fcacc3b73033edebe6abf8af77d5c9bbb382f07424a8d7d0efd05821a27f9a71f8e839b050a06da2256298df1f99f8427b71865a95db34ac9f0b3ce848bf1c472b587112e81338554792efdaa5e55edc6bfe7b0c95353ed6495765e7961c21b249104760f258ac809b69bd6dc416a3a2d9ac25b1cb6c97673b660959267894ba2246e7f159e8c69a2176fba559816180dc867968aef6fb0689efbd7213c598e3b4c9fd3b40ef650081eb1d417c6103541af63f87f2c3c0852ff98ba54481d7fda6784b619cf6b1b2c96b69930b464ef2ce716fddf6ae63128f49ff7db6a66634e4c0b65ceed189f28219d51c71637d1b310739f52444e6c91b6eeb2911a878e5fb03ab7a312d74daf137b8397c686e2deb5f5f901e70ddb1b17f5e2a7132a239813dbcdb5c79d8b43bfebebb9ce76d9a558f23087fa960ded59aa2f2fae7cd762c012540c07858c2852476f26fa4eb819a107e5ec0619f53ea9a0abc0c330f6d3feeeaa195e88553029cd4659b69c703e73343a6ad11be9a40117f1d851f391d7da2a976c8e021bfbad441aa66f5bd186560107da539934f44b78172d3719538378368fad85d8d1f7cb9c46ea1aca08022c4993171e683104bfa52b94d5a96ae7721115e691be6745da8853033c306584e80b59abd2695e84470bca05509ee54944b14446b421041c9fbf93f488279d5b86dc287833bca20bf3ab7803a41096bd813594b83ea10c5da5941865aded1edb16ec57307660d9cf2c5f314f669ca746cae9cd80247193db922ea1a2b60e4dcf3727b3c28cd1379861ef69344f9efd08924ec10f54f910d98368c352099f4f1af6d119675b61b91517ac202c59c1e77b31ca8786cf89547d83096ab35aa5fddf3923b59b8878711598935c779e742911ea2e8557869c76c356a0d75bd23fc38f11d6d9c8a92651dfdc8ce08dfcf512a131112e0d1338c68d664c802a61485b2dadd6fc7311e9e734acabe8f74b08d4e52b67d577b39a15f5403f65a6560b0f389cbf61dbe0610594590fd1fc492b85f954fc0ce3802a1537f0d4c00b64c63fbb21a9084c4c482cc8c4922899aea82885c1fb048f5dfb7946fd1e682711653c96ec669e5658faae53e9d1c966c8ca2648626c42aba7968e55eb54baff4ea7e652c9c4307cd7710f3e894e6722dc159d3248648a1dedf14437d0eb7424a55c0643f7d463b1d79ab3e0eb32f2c78d09c1d32b8ba010778cb3e3ddaead655585d45d4cc046bc7061111f4b5a447c66405572f2af7b00c51c09290aa71b56431c544a548e100a3f316436db926180411ecbbe27c96f58278597a9991fba74259d9dcb085641d787c66fb14f38555620ec0e12560bb303978220fa00649bbeaa86bd8fcdbe50eeccf84a6396588f1f07c62d9346a7fd11529bbeb2962e8b47fd97da35730ce9796d8d1caf773b6c776281bbbaf82f74eced68d420f8ab9edc45c909fb42462e2dd8f14b4bfb063092be95531d3180a08b4fc496f7bc5b3efe30e0175b03c7541b84491f245cc397ea4bb294834ccc8af13113a0a8c2add5cb409fbe0512ada8d53f976b3272b2c8b3576c814a24e4fcaefa83fe2b4c5a84f7c4430704e64947c453c9a3fa1fb1765f08f4cfa8eb0525e8301c5e9c8b1aba43837b05ff112fc21aec13d457b5d4d806d4888a2ac6a4d749345db16a31e1ff44d54195411a08e76b97f7413a1fd6e818c72691d7cc8ada88cbce777f07b2534b961db6ab819f9ee59de7c652c201d49c1b79bff3e8dc13227a23843b2e8ebc510bc7d35de82d1642b43a28ddc37c57fb3898539b8cbba13ae2aaf0430610828efe3322ef9252b1162e4576a16c59dcec5d60e4ab7e6a588fec438947fc2e8d9db25b9072ee1f8440bd4e2a81e2ff80251ee670731f97420b15f821ee8b22587fbc2e0efa457fb489819c411f7c12d20edaa844098045aab69d4b6867d0a27c46e1a7ae22848bf505d19ed79b1ff8756afb3d94a0c0eb766df3884ba19f1618987c3efa957b5e57642dc1a7bbc57a8e159a034118380cd0934236c03085872ebe915632157937f7222a7fa971d1c040a6841299c0bd3583a193c39191f5cf02118c032b64888f6f501411c82818c87a85f582827cab945b6d795efb95dedc99024bfde15b6410335ff8791140cc50862ef3ed117aeb9843b1f5e375c3067d9082e0f84392cfafed797d85ed66feb7e905f9e3c4240e4c180f488db337f048da1918fa9fe14a243a92b3d9f19c4925d4500fc9e22be8ba266f96e465061feda4619d78f6b8ba3dae711b5ef567ccafbe3f64591db44cc00133bdc442bd025fd4bdb15495f89796f15f754ff7f8c8e64a9ad5a928d7fef4bded5c2e597ec688f116d7a2b0e7b048925b1a87f89bb033437c6ec2912fcbc416a4ada8e6a10a163d8d5baf653b5a3a631b0b8fd9dccd8a0b310ca06430d2e946a826218eb0a02a73db6902b8c809bbf6522ebf3bdde86c0cb7bf2d06e820407545c3ec511bf52fcc33f30dbb5b73a7b002660a460cdc0d48cf000b5a3d68b7ceea79915b38d0904bb3b10b10866ce3824d505430293efece5e661d04a6b3cb0aed280d87536c97d55134fd2c3c46a0990be85e40780a91e35838c5750dcf0e7f16bdc129ce5b0d74738f74df8dc30e32de6ab924955b3e26d4e9001992f76b5c94dc52eeaaff76241fe59dcfd18d3e751e421f36224a40a2d63f7fef45e09dfc8fb71eb3e110ef64b0007460cdcd383ddc67af80e231ad29694615fe8ee13dbd0b183182d4dd5d10298e2e1f708bd9a4a3832364db81d7a2e4a62b4939a52003adda995d39f4d228067ff1402f1c5639b8990a6ab0dbe05308410deff1978ffa34019f53266de3d8b3875ba3bcbbbb26fc0e0fea05229648669e1a3c6edeb8c675b576657f721fa236eaae230e9ff832e078ad43b5714a17d29b2702e45678f5fc09f7644ae12132fcf2dd2f45d39abe8f0da459ddfb21e389e5dfab0d4300900aa82de0a25594105033a99849eb61cd514ab98bb41c53fca836bafa1781744d36241d1fda146f2cac74f1aee3970ff1811427c25ed30ab481d5be6dbe567ad842ce989f7c2d3351873306c1dd84ba4320b398a75bb2f6555e9af2d5698ee9f8bdf603fbcd72982580570049d425616f8d3272711832f28d9943430559e8d9245b983f31f8e9f1628b36f17371eaab277c1dda6dc44cd4ed5ee9111c43aa9d19fdbe9a6aea4ac9e3d93a6c5891e610e181ff474372b0e611b8fd0fcf2bdb79096e0bda20ac648268bdc3b0ac88ba5bb138bf895a027479ab761391d31cc67189d3f6e54fcc41af38f139fe0cd3922a5e757a404ef773c5a2d41ff7089cd6469c53cc61a16139dec4d0227fbf7212d9a8f0e6b8530a4e15429eb774d38f3491c8187824341296f1f4eaf1e8d669a4d9ff70acd9523549743005f362fc5886b12a38aa03a7dfe448481f7d99dd84e622827e7b0c1c7e5285ee91ba4f99c8f0b2698ae14432f83d25de2abe1588408c5ed40d542ea1a496771f83d849e9b8b7409402f500cac6293b93aac1b5764a770f1ae85e7be1feea8f9985c4b99b832fbc0a2c67ce25102e3a552f980caaf823aad59ff88b685c6678a1fb3e3dbacf9af4c8df7589418e4ef0505151d0b65107d6a22911e3a347818a6ee3c93c7a610a23a417c128c45bc27693859f7baabc42ec83f8c0eb4fcf0e5c5cec6632f187dc5c3b4c378f1523219435837e5e75a8e7ee9297895e96265510f354fcdd37c06911bb9ca3ff725fc8279250ee9b2f4e6db75f748d22a7af7a1a30b950bec67457b14ec23b0b6aec18fe5027e7f1222fd13c9f7a05ab2a341e2ddb498e796a48ba7b05dfe7eaec94cc669925cda46d15839fd507ac0a7e86724e994b7350e92001dcbb62900ec5d27fb7d0dea617809b04c02b4d8f5408888bebee1b54cf2f58cd92ae5354539f5eb1779fce22b3523a57407dca865033b172a034b1fbb43f40f71c58ae84a057e76050efce0b82239bcd82278882eab15f0d5a847f9e0d5119ec4b24a38f5b6bc20e83351ee974fc58afa42a139c71c15dd6959d6fd4ee0df06fb81a63a886820a0ab72090eb16099900a60ed6d6b79922f8409fa86f15a0f6743ed30fe04b9eb1937b9ff42fcc422e77f11d80bb2cfcd328577e885ff15175c2e5f9ff11b651456b4fbb0f8579285c22d4a74445a0418a93b7212e6d421cae5dc36351b9ee4d807dfe3f6a32a9c4d75fbce0532d829ba8aa55d9c9ade8e185d1810e38b1dc0b7c11169d26cabbe0cfba91132c9fd7c83ac575d72d3318dcbd66afdd50eed35fdc0911bd4910f5c79b71a5b86f1aade5bbadc05cd05c567ed8b5a040c754dd73238d592d87369d63fdab8498a8802a0c5dbfff41cdf902c629636ec956cdb7566dce5a3943ad933df3dba22c96bf72593d78eacc0871293aa3ba0ff6f947811e3bdf71a49440433e934ff57fd13b2463b67f1a6b83fa45905b2cf0cc742a752d58534741a7227ff66ac87287617ae3b1da4bbd6d84621a4141ad6d61a363c96a56feedf41c7b0eca8fd4cd0435af2c9f62eb8a8ac19171605f1165cbe5414cd39c5ae0b1a67cd7cb8feec572a824487fa99fd98520dc478c144a0a8d405f8f056c2a91f4ccca91d09b68b32ae2bda595ac4cb6e815a754844aa57585ba51e8ee351c83a7562b85f5b43b88d90231edf12038fa9b10344896b09af045d1527952288755fbed55d5b29fa5ee18644c45e52784f984789bdf03b6b9e2a3cc3cf49267c00fff8209253cec9757d729cafc25ba6fcafaa8870b5056a1ceeeb71a9d886886a6da5642a5f9e1d4947013da9593788da9930a0e8ba4e05e818691f4c2863c11f9713dc1a3ffffdeeede45e626541eaa0f1da1c91d41c60d605086d1146ad0831f5fa090cc8130c6a9a7b84824ecc09a2ef584eeed45b349e40f90d6616b80206ba65f0eef32c7fa0dfa6cae02653047c37aa15e659d740f653974f8876b9cff95b86c24ba932b14fdb2f32aad484e574cd024980efd6ac8dff4fe9d91ca5f60a4802659e33cfe6cea819dc59d4fc948e57ff1026d3b2a3218440876dd27dfd5657ccfa405021a3de375bbc0e628262584da5de12dd3481f082ae63be4e0c562ec11c5d8dccef087b76a42f275b9fb3bd72850c10a89c3fc250cf47678fe86c83d91a4585096dbaff2e9c8102761cf76411c5d97dde9440d065dde7b0be6f56e706b8ff218bbb6e749cd34274e53063044018667542b647402fc51211ed9b17f8c220b12fa003fe34cef1d08b445ea890de8eaa9d2f703a45a818570d6dcff054114b5ba238b373da7a6fb98ae819fb18c870c150c2833a968467ab4189ae5818ceceae0bbd4fb69ca9b03aa777709ed01f3cbddecf4b2e1fb2942ee233249a3a1b1a0bb58b39aa55a207707bc4bebe4939b6c0e85168e9e4966f655ab1979c81aedc01dc773c26b017982d12ecdbdd5440cf7e46f170d5403389fa2a6826cc8d085f4c337d00cfa331caf3887e5d4decf25fb8aa08897b3b9d13c0183222527d02a7c6d07d3d0aac2b20a3cdf25863ed66793f737cf244aa8662a1400cceadaf79bfb7c9154e7f6fbb4785c157886b4318c015bbe72a7d58863a41a6831ee4d4e05db7edec793b7a466c3666532a012c471f21babe46c32e00b4aed8c8a918bb1ffed37dd26e32054faafb6c3add15dd1b17ecc0f25875c9bd18fcd6f93c4aae1f15434cf97072de33a3c2638983ad0d709a211aa7476799a12b46e544e766ea57d724b8e16c26c0eb0624d43ae943f4e3ca0ff5c706d8947d03ca9fb262bb1b57bb0d17e7295711ff8d153300330a4bcd8ae93d0e5af8f314615d1c2ddce2cba18f04d34673448ae1ad00edef33152b6eb06ead1a116af2576993f383f920b6147fbc379dc7dad0cd199afc9b540535221938267a14fbf0efee37c090d86b4c26bdb7ad60b7ee07ee1e8e4b907deb0d4e341bb95a183a2a513e9646bd1f592673bb2c7f98c6aa3b422d35ea564fba94088ccd66be9489a87d508868751183f803dd285bf73ca810200d91cc45c1bd25fd084b901140cc290d5cb8ee1867dc3c82820b8f18b8028bc2cb0920f87b8b32c784e651d96ab62a7adc3907dd0d81ff09e2c1b5b4d376e71bec4a30a064ffa2dedc971691ee488fea2f4e0195fc3044fc976b1e4732e7509d25df4bca55e217afb4763bf4b504b2a0b2a4dc35dac42e6f0c689ca4a886bef824ef94707d23ba3631a28445014f034823cdf99a97f7e6269888527922c10ecbc438a5e6df7d6fb92559569655f8b9796fd84090fb43aa307c9640fd7aaa474f7818e616ef1b33b4f5fad2a8b477b3a91e9eb01c6dc56f801f175d2d68dc39dd7e5f8ed3b9e270290a4cac9ad163353ff1d0b9120a6359a0f2d680449dcd094d8b32ab59c54170b2ddcf8042f48b2e52e1d1308a139ce1e2d058900da5fa68d055c2547e1bcde9772c57060c35d5975b1b9a84794130ff4ca9a88c4759597fa7f3fff67c478223037016e2ee73de3040e5730baff9f58f503dd3b6ec345c8c8abb0c850c63a1c04b4f9250505648c957102b1515b46485737249b6175bea3ef451988a85b5c112ef03dbf1aac58bf4ce85eb6c8c9e753d98b4cd220b6c844bcacc0c1d964b4cb5e16ec1c64a78ada3a441c5719bbb0a6e66c5162f68c2b528d8beccb2f22332478600dece59394ac282686f6f894a1808f3a7b38e08a46224b7a103487a9e6e6d1627aca6fd26762f74d4799a6965a8e81cea70334738e5a22b3db070a2f4fd7a1f24651c2970ac721e1423d8fb357849e868480860fb63060365cb26a4cf6181cce98551f644226d9c50ae7aedae9bb8c5dae349ff0a160904a8384acb6c6de86eb10283007051c69c45b42d70920f16287a583fec55d311bf5e79c65860e6aed57ab7afdd64cd8f25b05602aa672feb9b062b8e065dad26221cf9e8da7e88afc1c05ac1c614ac193b9062fa2144c8d9c6e0bd1b297e0f3bf8a8baeceffcfcc11b935f8b287f2f6c105108509640048113e467505df194b94e43cab5768cc615a50ef6cdb2ed4602e35a5422dddd10e15e58e1d069254eda0ff6807595b92397da74a3132705b63ca8ff6cf3c46778af0b1f4f78e8e3a48dd3f7f05a3a2dd200213c5c933402c6878632c7f8e3b64ba069ef3a2f0be8664b54c83467facedfdf8f2be387309cdcf3b17918703a6902926b4be5e8be35ae38fe4fdcea460d200ec5f0820776390bd6dec76edc2f68444af16f0016c541d8b2875d81a6dd205729e60ac4d43e2c6510c9281d7f95d0916d2c88d22f756761c196a317446193d299b54485285aa5346434c961d197ebc16b0e64ce8b4fa2f44e03ab2a6307d0a828be755cfa5bed63e3d89388221444a1a3c4f0c1bde6371b2506624a9e3afe3f272bac8312d0abc3ab4b1e731c1090cae5e002861704c1c7146172d6129e424307450961feb73c4e843485e246bb93ffa85ddaefaa259c5948391d4787967a8f4153ec8bf01833e355cf2f320f9b58269699698efda5c144129d251a89093217d559aa9067bf8b7b99382e8e7b4a8ccbb13ef20d3ca4fadbb836a3b1397fbca8936eb1262a4b8e1574116b7d791cb328e6146904d8246c8b37e9e6ce3204a0e711f32dd4d1785e3f79a55c8f43d6050356dcf06581bfeb91accfaebd15cbb03414a62945da7fedb26f1dbdb00a50c3b18a3a85578c43fa4d02cd1dad77f1d0065a0ff5ffc671882edbe91ac19ad488f9e340fab1309765a6cb7a5e20d8b133a26259e7bef5fea31143aec3f583cfa849b5c9f44a45d5488ccb3f4dda0ca6d0f5dc497fe45d6e1945b56eaa9373edc0bf665e1b03cd76de2d492137f5738ac2c06eb922c1598f0ab84938dd1312a2fdc163287cf70cd2491a82756dfb8bf424f8a565e39a4de93ef4a6643a80a5c6837d4f36b5a060654b471d5a03b8b1c6abc24b3b8dd33c16c5139ed8b8a6e267063c4a71c46ee50ece5016b25cc5fba57cc6a3a7f8713e5d93a254ad73321649f38853f5c9e084dae6fd208cfe4b1a2f4ed2417a9e99870b00b64f9c7a3a3700cf06db625e6bb101093abb385546e569e1ce7ac2a2bf0c20c03bf61ea6c1f817a210b086ebaddcfb428b94d676fca99506fd2ce7ed16b994b8a60e91d6bd637188ae508ad41a16205362ceb9fc3d5c39ba01ae27c2c2c16b7bf247e85d330a796f38fcee8d4be95a143f6e44cfbd3af261a9151f206efdc17f5abd3b33254c98903a2d17616e9c5e0811e58af5fed05705bf4ec8828fc38c16e2baab1d6e23a320c2213f4b54d8c18bd5c7c73561a1c996122fae05b164bf51edb6591110608ff976a9c9de02fdd5984a8525c10ec0139bc48892624d10ab82dc7313818116d5017ba92157a769959d55b576396fe6143493ea42fbdb854b0dbaeaddca3587c247ed2df6d8481f0fb36c9e570c82cfaf972946eb3df4a716bc27562df698616bb33746ac5959fbad382e888f1186d42494243407666f3a48fd69ac142f98265b2ba908f06496b29152bc152bc2c3c5926bc47ea8c43e74482aef957a47cdf96cf51ea4f2f20527e4e9a780f5947bacbabf6451ae9ac48e9c76db8a44c05b2bcb3f894fc218f44bc4e1415e7198a02c393686dfc9b73a12ef4edc7d72ef5125b91b043593ef4bd0bf033a6c853131f80fe48db1f722d436b9d827b4fffc8025f7cc37696cdc700161ed8aa1627727e930805066515013ab5f6d0e33d160e187be1477d221b1d2a4fda91efb53e916476153c6f793da86d94e66f6f9cd6459fa1e26e1b8e8541bcd453fa2adb2ae0c4149064d684d4e11a84674425f1daa33b49dab183c172021693cef784814182de11d1d66c6c1d736fd0150033783327a85ab1aa3f8319adb6fd3e3b8701e2cccbe397f767c00a951af2d6f5789f1f4e440797efa8710b6498d6b09fc9dc2a0278e793861a9c39872b544d3244b0e639ccf77b0b3e08ebd39b731f4932fb4466772d84fd390df7e013df42dd36ece452cf78ca17b6384afa70afe06bd81379a62333b277b259627da3ab25b57e9ed184b50c94c9ba68f4f67166ca5d7fba1d29ac0c55fe0b4feaca019d852f9e100137976f54b5dbcb69d6c0e3a8108f5e3c9997929c9e992555ed933cda9eb9cab696e67e8ba7d97c5e6d291d8332f8ca4ddc67435d19a85217c68d7cc045d231c4be8b586ef471b4195984382159c528c7205dcfe69ba4ae54f5a5d5aed3d6401176d9f6fe6cb3b0e80bf17d9356921458dce415b55e27b12cd101b66f6de7d793ff3614598149249bdcf7ad18759fdf1b009ca901fbecda750df8457f2cb78545ede3d06ce5b746ac816913aefa3e2eee8717741011d5059e284c777db8b2b8da2f057256567944e3fd4663bf8cf4dbbbd85ee5997ce5155c044052b3d9ff80da584661b7ca460e773d8a21d6cfc49ba47cbdd5c9677f1c087e79fd111bfc2aa584f6d4500ec55eaed2e6f9eafb9c3d7eece28aa48df501accf62be74e72ed9da9b0b44a78411e8dcbb94fa62f66e6ce4d2088b3ef160265f90421cff59223745b667660d4b203e287fde41827c7696312082c639021736c2643c4790d4f57d11135b0185ffbf3ef46fb5262c4128cd6791c2be23d54f7b251b9b2cc3df98caad060005cb334f01e3f30607588c0f53b3445542a4338691aaee415778f1f3039dc6945f69605f8860df3490ff9118e534fb12cbadc46f6f197c7e01cb1641cbf6d8aee6e99f8cd4f0933d9211ad4e08ca275b34870241b2c52479ccec7ee330d72e8cd0a3c1164512bf0de3372f423c65ef9dd3820a1ae14f00d7c92428a163766a16421edeb07fdbffb27f0946cc3e18adf84f31784ca2a8119c08ad6698b422ffcf1f333f9f4855de5aa1fe2e796a52657ab4759e1a76fc948e5d09c879ee562cc4274dc0c653c9766d85c3c0b3196f347c8eb3210c66759cddeb42fa3d2b9979eb543407e490eaeb6b18b129bc2cf2450823edbf6a5a0aaa6369d41a3ab0c86c071d741f244b9a5e7ad72b01abccb198618c82e8e86429a662c46b376a59f9b8cd6477cfa5fb24caa510e5c140ccf79ca75bb5212881bbc3f8ef32ff5f8e2bb261c0e396ea1f4efe6572e78c34d6a37fca920f3f02a92bc5e3e2ad2f523abaea866aa1160d9746ea0f567718c7321e73e3e203799170979c328b0f54332a4029f06f075b243edb51ee371ae541f1c9da4fc63ef77f4e938774407ec1c4d90616e3c03e28db6473aa43f82baee66e83d1a9a5c734ca1600df8f5ecec8933cbf411a97402a2b3ad828a3213268f8013e5383bd99de969de057d194c7ee8e2e34bee57586fb88c97d48441484097d5f0d1f447a053e770721e181976efdcd2db024fc86301a8a7b5420c8f073a49122f2746159b11252759a2e66a7a02b350dcad7f8dc1bfb4cd4c6d729f35810784f03d4a8b8f952a7cf693e8ac2b36bf6464eeb154e958e25d93fc646f18b6eaf1aadbdd99a6003a6fea2431e1a3b4bc33b63a8f467d4a64b2e3d28a50fe924d7f8f92e127e098c5f0e7629a36f7926d2703a596b3388cd87f3bfad497eb1f25f0339372edfb1615bd3ce2da66a4f4bbd229fd4337d54bad4e67c715d6970292f6601c810a0a56f6e5e7a3db357b05d8c0709b1005b24b9320b0f206622a35f5bec01a6bf27eeb9ed78769a1d67f14b75ce1090a499989626adbd6f2f546fd1788ae20690acec880d504f601934de6f53a266aa79d98f7ac339804fe43fbeec58943b1af1e9828708ee86e2de16ad1f5994c4704df2c20ccf5c2ed0b8e77d78ef196a1bd477ae031a6436f0352881cfa5dd65eca92ae4563089fce4ba9e9a43e5f5d35d0722cc9a8880fa772ec4970916da5332ea824ad8bb7f51a025e8c1c2e58f54fa95c2e031595e55c7783e60de3e0d3b7ddc7542fb0edabbdcd25cbc4f65ee32a87312db280c7bf26cec458bdc2d2b261474155d04ecbb2482c817a30e8c7b4145ed25a4ece60029d10a789e7332cec6b04b6f251060be2f8f766a019249b3f07aeb87705dc7f3c50035161582e9deefe00136d6ff2c9ec729d21d8be5fce2e1bbec354d477912ce694985467dfe33273a61a83ba74ecd47fe5aef33828ab8076912c42d1bf051a47dfc4f9a8af820194360e72aec1564c4b766b080a9e475cd1227a496f350321b29747504227c5ee0ef7140552f70e29cf90334a0e6273eb50618081c321877b2d41c274a45b2b84ee89611f0bc4adaf92a5eb168c96292e3c67b4d0b54bf19810c3b9f6add8e3d4eee41f0d7687b6f37a658758a3a4979ea53af593fe5628e649fafa0158e23bd703a2c73ea01807feff85a61d51a08bfb2468835850b7b1350c0506d189aa9a66abff3320cfdf58ba315b591411b730b8506b26bacbae5629a55fdb44e538ad9e26b3443ed20ee1bf9f416ae6d5bc46992e5fa8ed7cbf9599728c38918ffd1410d3debddfc50990387f4b2b2e783480f779c79a5469f736f50d937689850b2f8405a011b3c442c7b2eb8655e1c3c7947755911338043d2e5bd4b0988bb9fd406ec32dc292f7087dea156042cd2729f4e0ed411ea53d92d6965d4b26f53110f889ae834818cb3daf72240b6f73e98a932dc94cffc8c6707453f311bbf677a2bd19071fe44d69aec55e89d21d18f0d80226f5177537730b8b29fcf328fc21c02a019061c29f35fd92df7551041f01d62f35034f8cacbcacdebc07319a31ed51bdf40f820af9ef93414e5bed3efcf05a73e63111de19f1dc5eb705383dfdc27e5f6dc6db484b6f893f227558cf4a2e6455ae19282426f13a1fffdf41994baf60ec713209561c1894530aff466aec7b15952ab335fb897460c156975f74ca038759bfcf220f73fce9f77a593eb118794faebe9a5b4ca5f49fedcece30b57f7b5464b89eafb89b5b7de139ccdb293e2e6f36dfbbbc94747a581554131155653c27942047f7454cf8366c6ff8303ebfe76d1a1ce81d462856efd1f252f513b3c5ffe6b9061141c3cc3c01bccb7d206d8c0b4d8207ee1b75d992d0f3096ebb8d429db254a21d516c837349d5e19c2102538c4691e8b7956ab8b6b2254157a686bbfbf1b077a9664550b90ab5d0277c2c2a252970a81af8f2cb11eb7cc1da6cb67e18c34afbdf47ad11d8be0d20a0459e944a95f24502de40793b9d9a460cf0c100da9862c857d7def5fe974dcaa0850a7a6cc8427cdc8a6ec9c42fd554c318f8290634d8e49f5274843fa58f0419711ece6c1290b1b3382355b8020fabc5433e893f00f46136ec5c2c3e985d5adf487d7d1519cdb02a12268596f6150e766ddadc2799f415403c06f49ff9682b1f64d40a871ee8ed94189a6c7e7ad5665de5284193a7d720757605603fb14f6074cc50118b8fe31764e2d292ddf2d730f777a4d7f20ae17ebaf316e56f0f01660cc790158adbd5be280fb90dde64151f0817b0da7bc67b31028cd80a9e067c18e3a5e82efe61be26108277af0e982c65e1ccb351333d553c985000c6f3ac6d00993701c6f459e2a23f80d28c05bde4f6e00ed8a4a554fa3f61997efe1098840ea97a82ea581835e111c48d53121ad822ff495d111141bc2f7bbe95c353bac288239c78271393c1365cb20fed9610a6a3519a739fec73d46ec7d0aa629187be97716d4101ceb90f61e046cb8107cba72c34baca85c42ff48c03400a3bdba3c12dfbd32ec49aed7651b32940fc7f2df7779557f0bde9c701805dc52504d0bce00f2a964ae444064abb6a007a544525f1b62bb7761184e2f39bc30e2e5095a2de97bd86d48ff930e27d94f4a36d3336e2e0a4abe44e53207b44a882b4a0d2866cdd40805854db03ca741a3da600e607adf0038e740c92fc0b463f371d1fc97742f77a6cde0f488d867271acec7921580b82e8946376c6c54d0da7ae9168077f84cc75752d5eb25240e8430e604ec30b72ca89e235058c3ee3fd7288d35c0392808158069faead1d8979ae1db821d0ec9f87f29814a63d2974d74c9779a713c0e762823e7f4dec466eb5b605b51b56cb7ea07efc1b70321e854688b349067845edeb44d84c68327be6b03c50877919dfee99e14491a016b29103fcff8024b0f3bcb508d091d449616deef847724b049b52fbafb977bffbd0f0e10709c2a229ade1dbda6af7c87ec5b7d8dddf32e88c6e22d70b996a0da1e136653b568f3c428aee30e563e8daa13ffe2ff704ea07c55759df38cf70f1aa125f9d2e5c7c98f93cfabad7eaa6f0a1fbba142573746789109e4d783bc8a49922f27cc62f08e9bf34cc7d2502cd3a43770a5342ee639d8951a6b99f60b361fcf0f8548aa978c421ad5062e821708974b53577dfd5e1da6fbcbe8c03b7e5f8e0379176ed9dc5d5927484c597505c4c7e3695a45ace29df08049ab1f28df1b6c21a75bc91c879cae4d7ffb83a374d1f414f75597d676d008edd0385f095d1f2083a8ebeeabfc82c03f2db88222c0c7c079389e8f8371f9a76864523c726eb3f97abf7e1342926fc0f1088f2f814f5deb5c121fb4c6e1360c16530eb03b95b26ba7133bd72ae72b28184640abf906bf73b3e1a6f5d9b43733e930c36a363ef948ef085429df3861521d0ce12450c277c16a38b2a5f950cd617cc46659643b9034c24e9553482d4b493308b80e8cde4adf9db23faa424d081684c6e03da89cd977b350478121f765223b0724169aa803b0f11b2fa0f2889951604c6dda27ab1b59f7693dd324b2f3b8a8e61a33eb47af9c9d4537c0a7441c549329bf06d0bfab7506cd75e9bfa40514c09b2a07ed5899d1c8d47aea0508cd87063c800b730d4df036485699918be54b551e811580730433243eda0a81a33eec3069f0a358e4ff880f912e9c471bb265a1a0403fa94006e9a2c4f61af6439475c3dcb8c8d2574ba0d2b58d7d73e7f06e00ab40c0f43a8a567d147d602e61cb69f17d710f8bce35129e3797351774034503a3edaef6c947b563fe00ae05b368e69a191a46bd03ddfedcc2aa2d139c12ed3ba1373dff09271a5f8a1b9d44a6641fdc1de6d7fe6805d05853ee13a2dac47acbb778bd39eba7dc4c0193853d83e1efe17b2fad03a2db80e150a75d152aa0dadc3c89c8750d32320da5c795b081c7b0bcdca66f501aa3d980c42cd25f00952760dee03e27acc69461fb759ea758467480261195d8229a129f640a38f98d79193c403c27d44cf70ee19150821ceadac09c1cdbe27ef34573aeab1a81fc208f4e8b82ef1fd2d8a7bef80a128e0e7a211d8ec013d7e260f5594bb6fc89a8ab7fd88e28940519d0c2d0064266ed66989b7aeb7dd2ff24cc0f872d097e4f18a0762a65ac2a5d20c589321c25b6a21734c3e36a803f8fcee33ff00963de128bcfac3e7396c83d571b1b2eb28d5a757687376b7c5ebe86d9335eb62003276caf4aa788145cf05a225c49d20b10d54c6ea67e0f413df9939dd5fdfbbb47cd322fed424f5104d1622993fe9488c7215a8eb2ba8d117854691cd0bfb9f97e06967bb75bf8583a0daef9fd83ff8adc46a485dcc5829b4580d3d47c5384ebec50a93f03edffa0548d92f866aabf3052e6b7ede49326e54f13c5f6a75a305aeabd219083a6bd47e5872b8537cab42e0ccea0a579a36ef339f09b62a3afdf740e620c0a535869a593104ccedf055fb626946af59cd93d4278c518ba551b26b8f7b8b557cad54777403365efb9627953fcc4e0a681c39d80305a7a3991a422b11912ac34c10dd7548fab7787003019cf9f69cc66634217796651fd250d15e7d54360c177928ed58286210d5e0ed3cc1d205942cde76f829c967d1caa39229126a23ebb593c6e0e5ad92d42f1a4ce09f28cc8250fb86f5768d01f2031379ea1965b162b3c42c1d5999652074293c89a0d3621441a7818170ba5e898dc58f1d39b9b32b682a0460a9804067fb31ad32e649d4fe8415763b7950cb8251fa03ca2cdbdfa98ee2e01ab11b4f07544859c66817ddc3926ab88e9ffb7d85fd931960f4b7174276c49103cf7941de78b5348c71627ce9ad190a2e34ce0440ce12e6a8affb0304720e6da6001660847f62c650f089850fc74bd7f9ea632221ee16f08be0bf953905ffb3e800578ce22fff5322ef450f658be9d1945fef56382c474bd23b2484e03c68c11244617669d1a4a70e5e26da7c86b1daa666f481d115d91b7ebbabd39fe11bbc5f65f8c54efc5f27341a2d449514eb2bc4fa497265a1a1cee6315b1835765842a36950eac6ffb84c9e369fbb8f96351cbb13094523613c73a37f959b035438e5f2c3ff6b1f7f844557e92052107a25e366daad86f9df27b7389ae65d09f93e63d6e58d60ff87c044bd8bf3f9e388abdafd90cf8a95aa88b9aec20e89162657925dbcb9e5b6762f8ba5aa04e6179ba5989274264608f659080f99f262dfb3b0afee19babd6811d0757cbf646647130c8beefd631a91c78e771b0c539aeb4f2e44807ace54362e3538bd68ec5345b7fafff2aa65d00e3bd728e8252e1a9734f7bcbb83c8d8b86d894e76f2de2186dc5d6e0d14b8f3094b804d40c4b2a7f917f23bd130cfd9f733049b99df017d319efe00853ac6b44f180df3ca7029ac394d25154cfee2eb2e2fa61716357712d525d7ab31d828afea584eed7d6c4858c74b74453b32f24be8a391d4e866be2c10d38e24b3ef61847ee65062fb288f9f69c84c5f5742878695ece5b307351be0c10d32ce461e130f13b88ec16330b5cdbe4b489d490e6b1c7a112901d2a45608eb69c53e9609d33f5f3275294e9bf1bb2af86aca7a3d99163836ae1251f25445a214b03b0b480246dd68f902c00bdc6eefafd4b2230e6f1a5e1ed4bec199388c7b6ba17d34e382e47c741d77b9ab33284a4458e157b72107d7cf379a39298e5691b9f0422b0acf0e1fbea585cbcf5dd2d494e6bc000ecd6dc4909600a9aeae386513e0f0dceed7c5467bb4d47ae1cc134e1985af8dd6ff039dc6e95bb810b6177117cf59c0bd7d1ea498063b303245a1df9f81740f2bbd10340f006b9985494f9ec5ea16a254496673c6c786fda1cfb94d2ecf2ccfe40e094881e1ac7593543013cbd2e333c40f42d78fb26bf6359d1db5508aa5eafd75513997c424bd8c4d6388463ee88127875e603bafe46504bb9d8c79b6b25adb9b1d9e64fd41916060e2e55cf0237d004972fa1f1a249ce00d073e5fa05e9d468c7286a879e25f9c870a49b2cc021e664ffc53b5e0474a18e1f1cbfa3e3df857b4b5eed386a11f8776dade47bcec85508f8429cbcb7feaab7eedb97ce79dddf229d200e0364bb7bbffd6e052ac3323bfe5d6f4e07a7ca71d97a15ffb2a5ef28688cf1ba21752f5ec06036aedeadbaf09983edc5956c9ef79b908f6f31a65f5269c2c9ae41cbe203dbfbf5b8991eca9c4fddac1793cc434b5f2e90c7f3a1d3ebbc090a50954b178ca80dc07c18fce8ef1ef4caa8b8e96219a20216b9f572e4752caee276ac7a07bcd605afa5b33bb288f98a37672408bdca303dd37f2030b0c8cdd370db96bd095acb577fc14cbff6207c121c5ada5c7e9f0c8c61e8b3eeb76ef77190ac0baac3b96cf60b6a9307564f979023ee1c1a5c4ede28d66a889964500eaf346c0583a037141f9e4745842c224df734e02ba7951ce61c5d4074f6709692ab78f8ea8725ceaa2ef53ce757db51e7b93fe508df131ce5b1916a4dbe73887d02e1e96090b91d48a6c411383bcb50c8150f2d8275fce72bae7c0a2a8818bc4f8145cbe55c53af3047a6b8a371f721fa7d171bf067b9d034fb03ffca352791d6fcf03cca31af802ab3945fdb4860e3e90d6a0043d2bbb5b1dba2d0a8849bc7d3f57a53061a493c28a5fbb422a0347ac92792a0c09b1bd3d52afee38c0a210ea7ddc14d0e5aa09a252aad79292f98d2efd13985fff2520c567e4ab413e33cf19da0bfd8fa86f03af55e1c447d35154816df7f73b78da950dab572ea3070cf0475917742c11e821369457a1769d2dc498113320af2a8d61bdc35213e3d74f338f8840418ba5ed8d318deb5d961896995c51cab16566f7a4f5e6d3b70d985e72d3d67597d194fe5ef40cef9a0513c47686bd0301161c291b238153290866d98958dffb3cb2b614a90e4d4bae43ebee99c0e2b0a39ac226f6b74868d75d36c4d2b25a52f960e944a57750c086b566aa3ef6cdbff19d100b516a5599949ea0badd40212b4d57ac04747357c87aed4d6b826e7e9287b81f91f36dd370f7d0d2790495564a8150ddc47731e19df64b5c45d36b925d15e7cab605949b65c7dfeeb366cf223e69a2ed18e6be83ea890779db93d65773bb2fe6725231108d32b220a1acaecd11a777523ab71321984311ab4ac320ea7a1f2452677ddeb369b8bcfccb3e06b02b41df1daa8ffbeddab8b09a452a56bbdd9754da7a2cdc234270e4b1e15b6c1bbe8df7d8b77541c9812d726065ac81a8700481502cbff4aab3371b29b3ac1df852485e9fc3e626c7f763110bbc70768647cb8d0774666a650aac0e0bb669d78b4eb79e20465dd05c112198757235af03c7fe3d5ab3abc5b523fba6840810bd4f7acd1a23fb07cd610594aa96c4781e7fa762013f850a9f6e9ae0c53886d2121ac144a35f1cf2ddfe0b2030baa3d348f8bdb92e489106481a3873562336f2328713578f02e2530543521de3b72e104205658b75794406995d12d3c2a3e25e02d069d2718fd120bf08f44972cde6aadbe64940c359d6427e99aa4ac0feabcaba0b34f1e6327e66c18c871ba9c80f523555193c2c9903e0fcd2d836e4c1e103605247b02e7fe00ae1c166e5e4c73b30cd3a2777bf104789b310bd9db2ced3c7deae7bd247636c1cde11a26bf42367f81e9c4e1d6ce74e400cf8cf4639369a5a39f423e6c6c145fb276486d6df848aa8a5619897856ee79d1b856eaea25a4f3ee905438b6094ff4c7e56a21260cd185f6efc115ef308a3ac5e3ce85c91b8baf0cfe792ac3816388c20de34fa475adee1f23e7d19adca17f8afdc4c2439fa194fa52513721fafdd3e57cef528ea38dd66fb8a0e94682a0962cb53c5a6b89a164e4f5639eca9250f350a77a931d730347e8fb27736483828e1eadb67347d2ab516b60d5f02cad1a16f1b0c768eec09708ca3bd360fcc0c8ca28f9208665cbdd32b79ec3edd0c368edd1a129c22301e70afc5edbe792e9598a99a54ddcd416bc00d8c27c8f0c3aa8b802d9e03caa257b8becb5fdaf09f83704700e3c44ccda0e7f7d766c4fc01fbe4550eea69fc8727ffb070b0e0d12f997ace2332f3696ebe347ed40d0d46e87867a209282f3f6e3c9fd7538eba18776ff51220c87b947fb4af919c03921305bc9337de66fd848b82e837bc89f8b63f42192ff21f8ed791420e207e56aba3e67c4e0f3168a2dea43c6f02d12d22dd6630a13b5faa1dce828cc32cc66186e03976557945d962f145e32740a3ace6d62074bbb83762d9192c6a66275b1e5ded22249d94daa557bcef6dcb08a336ebcc0471779e5aa6eda4ad305e8b6695e9f9523e6de739786863e8a663eca6d0825fd427d394ed99c2de1d5ac06e464666a0cdb6983a9bd2f27f2df4307fd747f2b62ec6ae91bfe63c9f2557d304c96df92981fa1af5de560a2d75846374102b8b635289d8dcea96380832e2ba71bf63c75ccf76745e0c493df1fdd092c2e840ceb7006db0ba302cc3190d410652a513155ae55e42ea9cec2840edb7b41771e48d5a08937ded20215a13949470ed4756687dce83c34343aacd95094762b4a74556c51d5f174f136a719dc709183fe24d451a28ff4b3390d3f84d83734ac0666309ed76f0baf91b26c79d5ab78bfb7e30c10a024fcc5854c01943dadc963dbb27152f6d6549b39893f1e049819269eec0cc9ebe5dcd5e7f7b6a087edb34458067464280b556416c81d96431443a79e34415a4918edc5bb444f51dc88c5843f4f9ef6bb61650f9d1ab7b310b225db17a27e810a5cc5f8ba5cc33f2e07d8754865ebb624ceb7f8b57a865b84f22286e728d850e23aa95b86ec69f534bec482817d5b20417ebfb14e2f72d6fd56ad386d9f58b8add491d29eff63890df4624a58f8ec9e5f3e6cf30667a1cc538b217e6988224b998e19b48f8a43d841cd4ef59b462671d9ea023123d7fe82cf4a65df0d2f8455e2de5b5fd6bbdb2147d9a1eed1d9347fa049b2e588df3e7ee407d77d4bdc4c6a63255b056b5e18a8036f6b2feceffa341531414eb64428437acdeb677817197ce61aa685d7132dee9b0b3355a78d0f7d90e8f9b42c073c355fa90c2468879640507c42313450d3be93356fe381d157cd43f55ba1b7fb8aff7f11b78c930d2e4a491afce121b7f76795f1aa98eb1a0f01733488ac92abff1ed919ab181f59f21a5ffe209b9b5c27c9fbc24429fb5e93bcbe3dce0093662b30a67315275450c2e8ba763cda1a6c00a878a1c281cd9807799bee8701231c7cc03e7e286c2c8f2ae47f7bd55354086d79c602c2ae3cfed1e13d3122dc37e51329d62e0cb029f34df24d08d1769723af81ae294c02aa135e7706dd9e407d3bcd62856c4383e5f69e0f962094602c3c20a090350981669157dd19a1dfef337912a6b6586c9842b0645b752a4a78797e88b994852f6e93d3862c5a27603eab68237d3965dfa01238eaaf442f62d7d3b303a8e09487186497da59c917dadde6737d950fdb5b47da37d1e87190385157d5a84f6a3ad2b3972fcf65294e748c81f0c6e102d99466f6e5c57a0e8055fda48edf58e30775386bea25ed00fac7939ff27d47013ea02a538c04625690c575a5c0318792e48b00c8c1c86fcf8f7bb623098a4aece7f9f1c5772e97d74d8fbe3aa5fd4483b883c437fc1edb32257ffbd5894cc13c4a13188b82d31b108b423e76e9e58660b4467863d2c9c93f73a8366b52298e7fc209c07e0d185e0c173e0ad36fe2aaf8fc02a2bf0a21658903e5d1a987594566aa38cdf1e5f0835579d8feabd521a2315f9cf0544ecf6dec7b25cc85adc24a9a52bfd410979561d3872d8c69044a5cd97d54e29ad07e6df30b110ba16be53bacc706ef07fa479d0f7276277f2b0f53e6ed96bcfbbe8dce98c18745bdcdfb84c1bd1d79baa9562ef2e77a95aafef0399aa2b04a44abb930aa29ea784f02b6170b617cf5262e1f4d6a399b2364a0459a054282ae3c65d7097d1e554ee3a7de173f757df46f405e9b01f74dabf231eae95c61fc12a32a4e850d9b3b6fc42774fbfb67992f088ccf1612b67276fefcc4bb1eeb165d249d7537104215132180ece1f9a8a0c44e099468d96559dbbd2ff3013f4bdee83635dd8bc55003d6212d2c76f7041fef5ad7ced57ae56832614d31ed75ed8ed3870fd55e89df8b9f4ac8a331283b5a8ae739abdc829ad13d42bcb3785aa2238e808a0ab36a4f15b29b9a860beec3efb982089cd89b72bd0eb37efb72e497a1217204e6a3c67d7f3ffc917dc99adbace42c67906eeb535fe4ee87aece1c248bbfab3fa825621c24c73ecb2557a0dc556d5bea289e2884fe3cbc53a3243d15434f8b629d61feb0bb761a43d7274a17e7c407cfee71793b9929d54e7cd8327a6f72969b23f9bc57caf70a7227012f857f781ab51219233b8b08ae803a5b9decfe5d9b6e93b87d0fa6ff519fec79180df40420eaaa926a9a317d38df97df810b987b927a3af8061057d771e41e75027d2275b25b6cb9d400529ef5ac009779b2166750eb0353120a6c59996238ff85db5e1c372a6c835fada2578e8451990f8f43edec93bf3eeaf357a7e15e33c648bcb4c7bae719627dcd1e40fb0ecde701f02f7620e25a2f446cff2766db2b7731b99a64962a68e7d8c38f51762cd43a02c7da324be4dfbf8af2e37e7baa202f417b7428380e949a8d718f2f71cfaa8c1c4e4a7b95ce2a453da273b160501f155f2f16960423e9f406da12fb400bd5233550c60430191054f8a807515554571d2206963e522edd38fb9a64279b31517dec51466dd5ac37faaab227045457c96ff9ff40c90c24c4a2417feb86f7e57d145c7a5a6f7f963fab424a05eb633807ca93e0bf9970d4029d749c6bd9956d581458191818ede226954d918e9be89c65cf5bb2cd40d361d911ee6b7cbaa569014bf822b64cef85b2da38c50d26a81928048814f19dfdc92c8a8d69ec300abf4905e7e1889697666fa683808814e245bdec48ecf5416b0076fa2b2ddaf486f7865df0e219e44a344ddd1d508b68e8d1e26f92c6720325f07ac70ef2075a99174eacb270fdc0a9bbc3743fd508c776f5f564c6f9714414f3cd2dddbebdb7aed237891b6198cadda2479ff47fd6e3ebb0676b534d5e5be317e272d9cfcb84ecc97f29ae805f54523327481aaa0fa37d0e561087e84a260d8aba8d2176bd0d891f0adcf97193b9e5dbd1256d0a5e0060b68a67333f5a549c9ef39909b758dad78d35904082d1e7c55cbec1f3f9eec3d286d2ce3980b2ffceff2da90a6774085868e4b9f1da14179d5f37d7dc7a0ca1fef4dce8c55a5971ac1ef068c1c6be9827eab65312a793ef949cdb328b37b1a4750940aab0bf11f235d480abd763c2b8e6356b7b07e32bfffb692acc9bfa20c3136ad5c5bbab9930e737629aa345502cfee8bcb6154c5cf65801f7769ddab591c3d3c47f7a17be28ae988757300abeae6d9dc0d011be7eab419648ad492b4bcb59c542e5f6c52080e47ee59dcc30b37c76844b6f69bd8cf4b322263db4cfdc63a050d6795ddb0f0efbf47a238c79db0ae59810c7abc42e6b9d6a9a22926e51ecd62dc29aafe3e3f138d34eff50304858e2dd7675914da53be81b0d4d6628a7ec82032788e27a714ba54eff92c24d4d5bdb4c593a007a6e88dae9ce3d0fec5e0f4fb9ec1a96160756790d4730ced8f5763f3f9f4c26c6a5f821359a32fe384158f8e2c9a75ee88f4af849bc9d1046bd56cb2e27faa04a88a5ce7117bf44dac771531e599aa80cdfb895bc841bd595c7c8a9028847e2f04d0c807aa5d33fd07fa4c606c7adc9f2be2d7c4957c48ca8a59fbb162f642521e97537bae378fcd2a372a388cca9348064e39dffcd74a77d550204ec1bc1235fe7721f82c05fb3eb2501f3a215120d441435e6015425ab7802be51f5961eb6dc3da2d653b0d86a17e66dd279dd052eebaf608103ba63837324304852149409b0fc42b376a2f5d0d861cf6b18b5ad6b8c46b86845df05aebbc86510fd5f2d936b61df0b8b505f6832bb293c19eb72f547c75cd2abd26e22b7eaddee37e8a957175c1dbd1fd6edf32df1ca3b43ba07bb2dd4d2736cbc21bce32909b0351565f6f468b274d1610f2d7b1202747ab94f7a9e59a817263ac12dfd69970b3a8e7c72d59204631e35ec7eb4e7597fe6af23266a7d6210f3470a42d0ecfa687601fae25d0ee05b2bdf30a5fd588e125812475130751f888d11e4e9d7ae56dd38b64dd15b3d06ee91d83b0170f0d777ef16851f0e83886dc62d25b3b46db3b8f9876c300331f503c126daf39f9e1f08aa7a4e932662453f3e62ca50235456167dcfb1fb0698b18b5ae7aa195f755fce466e69f5ce432b0524296b595b99835cf97fe71c77a46afc474a4ada46d2ccf774dc853572155b18f90bc00286353843b09cdab3c261c145c4997327054e723ba5c3133511c3da39dd9d181ed26f31ab5f849194a2cbf2b9b8ee764a5cb1b1608f4683526bc8eeacff84f35a79e767399e4ab3f4055468dac679ffa76a5bc49d41fc5f756e9ec8d816046be99bfade6737134fc8c58559bc6bdf5ed5f2d7e51a8ef430565f41c24cfaca6658f0880407adcd3e596f68bf8b99380a802a1475edb2a5f1ba0e13139f4319a93230278c76dd43cdf33f304e522c2fc3bbfd50214138047b724da42a26930b1e0f6af09b061ec046d60dacecb79c69edb01914713bdb3dd2b8ac94cbdc8fbbcf2f30b25dd323d0f45c5651f4fd7a127632e259031c76ae505a270c1ec52a262dc361551db5be0742cf29538b35a3f0cba2018d6e20cce98ec32ebcb74312885d876159efeb7dd23b48b034b1dbe6e556060852cd96ab698140a4ae04d8e28f6fc58bac9921af000559e24ed37eda41926cf760d2c320fb7b780b5ec5647c1d425312702f5e06027ae6547fca6b1f4b597b5032f93d9ac76d754dd8dbd70e541d3b264c8b9216fc6f2c55ffaafa21968c60bd387fac94634493a934a7b6d38a16f02f2919263186672f62516b0618f8f5938448467828d32ed6a08f76de43d621350018a24bccca5e203d0b66902faa5814d78e8e52ddb22eacf6f9e900cd51b6c9ac967e2387fdd4fd7e4e77cccc241a0faec4b9d604dbfb1db30d1c4204b719ea6f34c051999d708ded0eba53f84075f3a1d8a5760599164cb48b35f28793b210b7bc40c7b850f720508dab137265fd5b0445ca913482d267490a509205c004c119c18516851aacd01e754200bfc97f8fc67d969d355c6ed85394bd7d50d51368554125eae4103b88de1738539949f81b7749322218a7b493e8e0d04705df3bc65a49e7baf0297b1cbce2d2d18140d174543f2fb808de966ed34a75da1586d972463748f512b8a04792679e133f523997a1cf2e8abca9759b4eec77911d14acc423264ed6e7f44437226125288b8b130636758267d57cc3c63734f601f29c281afcc109d6217d3484462498c21e05df25ca19223bdbed27f8b7beed9756e7e6f5d266e4744613ff8fabf073ddf981df21944394130b87624ec786048e57ac45b8a02fec6456c05283c2e5dc4857817953058fb7787b9c3f9c6f16307811bcd06f31677d45195cd7e64e4f4971c5a7a91098c4f7d97967e957043824adcb4c02eeafd2afd7a6bcc57478358d723d8f63839cc905b876efe60b496b2d740e638c344d20c2f923ed894c0e9656ad0d82d47445aa65ef4f698194c537753113856236498f9613a8b40d5065e989d45a231b7b2ec0505788b0eb60a0b6b194ba3a3ce227e42eadf76affe174b874ffa472cba01ae5665f774a115620811890d2c11168e76e54803165a83ff01b4f14a415dba90073dd125bdab0ec9900a6412544106da035fd3c68dcb38279c54a89970eebe92fcef45e957ec00f9f0af0eae1df1aa6f2cbd52ad00db5c55cc0bf8412e763628ca0ed63c0df371d5e7af8b811aeaa264f967d585e9dcfea98a9308a917916d1505cc080e1ac616a224708e01479d5c007782450f6fa2f26abb49ac6240605361855a75a20b70e4368e4d0205dd1ab9f578fe3bb8d42ecf7d818521102972bea9cce4e5a5e18daa4b92fd41ffd30010a2121cb3cce21526c3185282d7d4a59e8b903f958d13f397ead3491cf4fd3dfa324ffc91b78d4ecdfe49165dddee46a7ec1e5cb366fbe9eb8cfd43dfc5dd2b64f4268fc57d065647b210091f6d6f8a07db39b830d156943af17a02e020f6a229f9c09bae4b31d2a91196c10e28efa6948322011a9313ed8ec31d303c50d8e1a5c9564bf3d3d1c44f96dad0f8d62d76a735ac9b5f25ab1cdf9521ac530ec88186d59a83b55a9d6f782f7068b1778a428a04c00da1f1fc63aa2afa9b1880489e5ccb43b6b9781460b2cfdf076bb5803a2b8ddb0103a0433aeb7663ba05830996bdd1ac2a9b6c8496f3f9b009a9cdea90b921209176bee921eb60f68ebb8f19f3bde138a02d869be27c9e9177db31a14aaae3ece29ecc2b8f677c339ff6820b0425276101e653669ecb9923d78dc44fedeac60f44568ef8354e8bd58c0047a53333d35306f7a461afda6267cf53df2fa0bbfb94741edd6e2f22a9c671fd9314c83a0e8744da3140569e6199e4740c111d2cfa38ecfe6f765dd18894f722bfbc9aec66c02a1b4c6108a38b8fa27edd0c47f4b4876a7df6ddeb1efd7c5f962e75bba3c1c3589363a8a0c7c3d11d51cba56fa9e7d61b43dac1a913eb74a01e6c37352c6cbfc5ceeaf66a04b2872e936f26fddde8c1e981f6c5e770ed0a48eeb38435230a9116ea1a613245df61931fce20bc63d7d0fd75651ea5ee9e40bdf30b58bbba7345de195bfdc8d0ceeff80b49d9fd3ddf56d2e7551ecbea37bf69224896210359d059b0474a12a0e6709d864c8aaed9c918c9231d5564153bbaaa938f5316dd0bcfed18ab0e16e43464ddbb5c907e66bfb772334663523f20578eea19481c90844078e50ec665a50fbb858bf66284c4a60d9db43c08b81884baa3fd061dedd2575714453306d3a7f50b114ec14b316d50f293ca4d05bc06e5afc21793beb1c805cf27edfedc2559706c27f1a9e8060b80eb3b8dc2864e2ae94882b37dae96b5971209132ec7ddde4abc8535ad47e8e4f7c396a9f463c0b13f97ec83c013a6931d1f63cfee0611d6d511abe45abf4239d601411352ba0ffbd1c9129ccc1cc3a0e9de2d5b579a13d9f3c8b223ebff08e1c23e13540dc2d2db5cd25fd6704cada78a61717f56c80024d41425d3879f08025f5a7c98c86b6cb9b69760825dd2a883605845641c68602c9b70d618f9d4e28554f6070c31a4272c0abb3886a216059fbda39ac2ee4837a433490cf8f5db281089c8a4e3ca0c33f6a9c2cd403a2bfe69b0f687212a6101dcad9bc3df2ecaf6c2e607fdb9d02e6bc602de5342d1ec3d8b649a9766828fe9cd7fd213f87796a5e0967164122c069bd93ff72a581ee3c2930ec9def48e6a9806ccf910336c8ecd3844dc018471c62643059b2049c1fd08193cc8930e089fe1384bcf39cff172cc3b73f57f3b2d6f26ace8dd47529e0905418aa0338e4902d05c34f5559a152fd95507a193b8db8fe06b4a990824749863d28d984e49e201d7bea3072547e421cdccb17759f1afab941d9094f9f51b7e65e9dc483ac9f3a1b581e6e803dd562100864c53168fc9f048ce5d14b1c406aa6b6c4541789ea15e8cd4cdd3de506e574a06999d96c0ce3cacc15ed9e15856758e9b53147b6684a976b9fa710fa387c69c18b98cee9c81641b2c20ea0b9bc004bcd9f07196ad0bf2b10594749554ec3affdbef4cac0d6b5ed2d894fcc71400c962fa714fdbe370089619b6e662e8b2eb1f95178f631add7467617bf10cc8d9dd2e08d952e09163a816b0226b8cae92c9e8be929a685f476ad6ceb1b24d02fa8680c6bf174bc3841a04c61cdaee1b32b9d8f34cb50bf3634f8375f8115abf27b9b22ea45e94e59003fcd7e5ab6c4719aae9552082afecd0b7a5ff88371cc66acb6769840f7de0aa68a8dac324cc9dbf7d532e736d305e60bba19ba454f1f70e941d3a21748672eba3f692cc00ac4cb03208e7413998cc87dce032e4d681c6113099dba799f55a59764069bce1ae3027fc53feffd41c75722dd390ae7e72718335a7286aced26df02798a1dc296944cef7e376f2421e8d06d9599b6eb166fe83f1152e82ee67fb8273eedbff3cb71eacb8f6d74a1f12c6b47c79f262870871c1dde5abb1605232d9a0c3c29be1f070048e2e643fed0a01281c3838dd684876082454636b19bc2639a7a0ca54375cf15fc43c08f9566b977526c6c56ea24ee9aaf15aadf599ddad6dc4d62692784b6c72f3ee43adcb0ca5d11edba9d72eb82cfe2b9fa9c3d98dd37d2365985d60f612f01a4dae441ac7c7d9448e1dae1e4523522c13d21ec8ff9a020181ceb4cfa6ce402b95ff4a136cc3fc5aa366b8e76044bff19aba4b19813dfaf7c9dd883bf34bab5d83db82236f77413b52da56dec222b4b54b6580cdcd78f46a93223ff1f975ae848472a1de6ca06a3d5a6d3bc7462d12e873228a615a07b481ca7aea775b4145b66bbae8d0da5cef7cb6589494f86b877a72d6dcc72e50b0c57e4f9d28065337c1a2a91e468fc29952acdd0a190c0ac5ddbdf55ffdf14608823ac1f5e3638cbd7584fbede0904080af2480fe3272e719ff22c2ea3c64fd6da06f13362a43cbec4f13d495a4084baa2f533d2080258bd3fccd3022ba92783bfb9ba129ff7a8da7624cb2924bc5d246be98f9d3fd785efdf54aed74ca1775b4b77be2bcd13555dceeb6dbfed48ef85479f735c1215a5b456cc00c525c252ae97722e0d4f6c4af03f08d27815a2c390d8842e5cae96bd88de559058667216f6a87a7880bfc3c9a6bd299ec254d867bed8d5c67876723d72a997b9798fba2345c44ed38f5f296b3f8ac6ab7c123608ba1fca2356a19f91b47275091a143c4cc21358c00493c39b0ede0d75ef410f1a468a5da2051af5a0c56ad6d98a722f3fa059e58c824a2ab3d347f4907a516e084f8b66ea361b4395df7f0568c1e9da4f049e343eb575110264f54aec6ccc2462a84311d406decb60f48881120c995db408003bf7489223d7d46b4f541dd03f93b83967ee49913c2533d8d0f76b4fc7b03e58425aaa82dc79ea9965a2268398e28b39fcf9367e8e6eecd01a4af2af7116925c5a24de1aba9f828688b08176f653ff75d1c5f173eb422f31205fb47153c8f2ad40b436893a93321ef1bd6bb1e4e48357dd04b557130b37ad716725a13907696b9dd7e6d489f1653639e24027af395adc3291185cc58b771c442abe2dbc71658c2a4df9d7669a5c0065b8f22a0f822e01f8a2628b9af209526a6a80b8dddb7ba9e13b4b978398726bc640b2fcd5244c96710066076710bdace543fbeb12b15ecefc33ecdb93ca74dab5f3d6bb511d55e715cc75e2f154330de0808bb0445fd6b69e8e323ce3d2f82e808fca7bb18ecff1c1969f510a6d78ee7c587457506039bae1afc34999453328ede8b8c504f46a2c4e46ce6f25f99756ee794dd363c48c0a84ab34f2ef0e38b578eb69dec972e113ad0f4f237237b58e5e3947d5512413a517f1fce5159e2033434b01c21f02cf1ccc91491bf89bd152d069d2fbbaaedebb1f0ffd328b8666eb48084c05e70fcd5f50dbae5f5f6672ab8d09048a2f73e525f971ab983ab0f8690cac869164b4ecab7ebdb0b261ff72a6cbcfc0d4c21ecdbefc5d6f4b81dcad79d3f49d9494c55c746e9f1ea1b25bf4b30ac55e7fe96949da6476bec3928a5cb5c7ebb73789d56947cd9b959824da2a43406d5dca67743bced382376e77b514114814da2f919c194d68bd06e7aa516f488a4109d2d9d6e3457dbdc34020908bb68b6554ae1aeb176d9575380438c303ae9b0d28721989f46d9b810b77fc918d58a46b2be8039ac3291299e01236e41f3d829158fc56d0433d192e9f59a428dcacf7a5c0a7a69e63de8f0da58bb990ccae572af057acbf122839a108991aef9f7693013dad88e152a855bb04c3ac26918262d8997f93515bae10c09ff372498b8296473a88a5767b358b75e3832e07a33bbd3cca23a4e7a2b8295301e1b0952b583bcf284e60119acb591353de60173240ef586b911847d7ab237a99abc371728429f268d81f55244d6e16a89a740d5f79902fef0a3efa09b3717b55d0a8384436b000653849658714de46a683053aeb6d2d037b1bb91b828f924bb0275d7117bd073659953f59010e02d5bd8e5a540e1d07d4fc6dd09a3681433306ae866c88449dff64b2ec8e83026bdcc2176dde0ff26dd8bceffff02a3e82261a09f99fd709d2675f24144a2b12b177e4b7899f83ad45926e48159e501bcecd8586c47d11ebfdf5006b054bdb75be24db3c43cf96a557e5535ee882ea4d093dd24d95d85dd70705d4bcc206ed6aca06bbc87d49aeb32c3d4c5d884a6ef6b6fe8dcece5e1b269742ec9baef375e3fcefc150f90ffe3904eed874b80d6efb6da58458e84b90526d5d7f0d7159258d1ef3b509a449b941b6830d9a01ac1b2fabcf56cd8a7aea8d5e9dc20da0bec760246d64c186585871eec88ae7e45d1e1fdcef394989368aff8d481c15c82d546bc181ceaebdbec8b9076c60980cd50b2950048b49f29a7f8b815daf346cfb5e5b440df4fe0aada9fc03ba44689b453031123793323db8a8fee91c50b4d260f29c1d5c9da6ded5c0661d3c232b4caef30cec68c10749d862daf560146130bf16f4e007da4afdf6eb274f9b1c5c89f9479c8018e000840fb257f3bd0675231992d678958f80a873a2a5316b784aa545238e1fb91e9510374b25c5d521eac469b41d2533d59b10f59ed729d02d9ae518b42804dae3a44d440bb538c99d576c6ef6a9704c4b84030c5e29fcb6ace7a0a720c419e964d8357ec1ec5baa4622ccb90437f3a4cb74cbfc59e9fc7ead73051d6e0e1889a1760d4e39702e31b880ae6d817bcb59edb56d30852228dd827399f8b28c061f7e2f2f769fb5c35df5738e7db76a959bc21ad7bc83a8ced8c70e4886e559a5baa50b5c009482c32f7391e97c2b9c80dbf095cacb1f2df977d563486b97cd84f75a17f4e540e0da8cd39b273cfe40d0295e9d221ee2c093f7f42e3071fb4214fd460197edada8f361053c92fa509eef158e916d04c51823e576e80f795615ebddcd487e2a27b1426f23d75861e9b7e64fb9194fd30a2e3fc97a53b6b11583a2378616b6e7a0190e247b1582906e88209c5502058cc70e258ee8d9661bf171e0b79d8f6983a155dd835f1927bee281642d00c194233437ce83791d4e7a87b3a7ab9ec9df8d620eb65162f0eccfbd2138409f251a8a82f5528e055d9006a2c4ba6e86dcbb0cf7295c1a5d0d616d18b3a5eb5f7b4b5f53045648d8789ea874bb29e3833f1d578817578e52f872795460426fcbd82dc8287ad3879c85db8317bf59912367ceb198ca7795b54cfe7ca03815663d4d1d32b39381e97540588c7cb05040aacb2bcd8e49471ef7f6b882ea504fddcee74a9ff6b3e21cf14f374abcf5e3fea60f1ed528eac804f16ff9dcfbf7153250d6f501121cb65d182f981d1903383b98948d4242bc83dbfbe9090963d2fe4987327197263b7fd4ecb5b6b0c5521f673b85191a714ffe8764b73bc49751ccbc1fd212aebb9e8a366f1698f8a9d9f125459bad678a6ad91fd8e33825406da30fc07cef8723b3d86a0bf16f2b55dd6dfa291c3f7fc8735a488fe9128563378556a7e616b4de35ada499854a030e50328343e2963443209c2cb32ef3ad9eaeac8775a8845aaa33b36037b5dfe4a6bec90c34e3a18b6bacded54be12908075a21ca4f4a114a6ae40d04be6ce13055b8d0541873863c61cd4e397074c6d601e6af2309f8a6116a369dc8b544a9417e85fdd2027f8133263c6575a66def9e217fcdcb19434fe39d2ee01ea167ca805926b4b76e0c807d54f496f91ec1a8f1741e040b75cff7b6264d2c66f1814f8bccca8fa13c1a8a1b8810fe06dc5fbc80167907961f120a5f259e70c93a36a479df6fd5e1c4ba9592c8e829007cb4379f473fdb98f18312e885dbca7cb16456e33c4d8bb805f775fa34f74994b4bd45b183bfb04d49257c7d094a14142e5896d187a7a4d1b55d1b328bdb4815d392c494e527431abaa7479f6e228e53a0805a1e995fc16d2ddd726e62e3ccf8d62aae14f4de025ebd17c5c0b6c56c868a156f00acf392e1174da82639af4ccc282d5cb38772457ffb96550ad61e4a544b233f4166e2c6fcf179ffcd5c887d87bc8e8925f44d762eedbec98d1d9badf0ac9fc11c226f230bfe9670b778c9bafe8a6311eb8ff9f78f25501abdf86fce01a3fc126167ea60e18838469b6f1119e002f1b0debe9ce9f5264eff4bcb3ad446a8b37936d08e489bc341b8143132118182bbff669d34b4850853607a1d42a9004b7954df77ba50e87bbbd9e93a833438098088f9ac48d19516ba473b7230d84e7dd54d1ee2589d6bcd24906c6594e64df155b60852f4ad9e0759e5a5b21633ba59fb8cdf4e1c5d001618c6366b8db39ff1dfbb0e55e3753f652bcc2ee8a5e2188cdf38c99c3df31a7ede0abc5bd6c7e04e12d510b260dff14f47867804ea078be84b157adba8793feca68df615d202620fc06e844454fd5ce7dba6b59cb4ca98589928f3c4cd5cd2200e8befb83cb23361a9e359a77e0fcd38e8950ece1c39f07f96d7117805972c6102e4a5c0cb575d52f4991131999d8393240cd1e7eb67952db6e5623d92c54efddf20f004bff9bc896274a5b037ede1bb7379dc120a1a9e6ef3d861a9a749efb974e91607630b98424dada51e6bd1ff0c18b7f813f860f305bc58fef880fd869a6cdaf475a1b061d8a3af26c899bf086d39798fd7bcd249449f97adf68b4ab9107f0ac806deecce422cfd17dd1100ac1de988c870437cc12ebb84c6a8e9086d68e59056f7ada625afade9bd6d4793072ec3eb08a84c115e1487e6ad7f36fc316557ca1a010b532c9f71551bc2afe03b1f9adcd279ee2f72f508cf7b5d24a589a76568c11c280d01065397e447adc7784f9153355b8eb7ec9b9b43d188456f6b53e17669e7a1f5d168479f86406a643c15ef98ab4c089d30f8ee53d5e6d366aa34d4793a3eabbe1255b842cb858ad109b92b725b3fc6f638ec6a50c24d004d88966aeac82684b11d9f85543732a8522b133015e000231b67cd1145bf09ba417c01a4c6742acb98312a25677c49957d60a22be0a0748bbae5d12e1939f12b37df1bd564af055188132c827aeae6082179cf7a16bef90a404289fa2e0a6394ac67173a071c68879b7312a4f1ee068e2c0a089defb136bca0d3db737d61fa5c6f321711cd86288c42fb1ca70ea28e12ef4c83935c14539bc82970a4622015c894365134d53da2bfc69d115349abe2a322a8e8b129964a680c066fec88f87f506c4d631d1f9ae3b478c7219e00a437d5d55d5597546729e954e872980857e5889d88e169ec3c3dc8c10c1e603e1ae9cb7c9251903e56160d2b2c2a181a6fb5b18b0a90206c0802597551451fa3dff061f2571cd6e394b28d0b683e3466055e8945c1dfc3092f61b06bf2ad8f9b0a2ac8ed3ea1285b0ea334af7351cd488914df0d40ffa6d4692b3883d793d2548cca2fcaf246d137593ca7c06b3692ce2ba1dc3a60b77652666150d2d79e13c006375180f7e79712e594f360fdc338add52c63e9d5b90ce6b35dfd3df09ee79e88d6eba4f4ecfbf38326830b06304baf06bfb5f625132ed30d08bcb2f50a1f0586a05e18b0f21548ba516cda20886f60b9da331c378d4b360236af74484e664e1f6f944244e096bfbea9e1dda86d7e29b99213061e878a59687d096ede3acae94f1eda4203a5232aed35778ac96c3702ee1d0c0d6145e34705753186029c25792e0fdbc4380bf99b0437c911d73b3661e3ab10f869f71d5711a2b831db850b9c69fcc01ef3f2d75569bdea820dcd0c92bf612cccdc929fc9c60055eb0992d0b16f8c71183ba9c53feea9b0415e58a84c23118dcbd5d8fde726a7e55f13ba7340b4c886418e82976682386476ae401f4d2c91b6bfcaf4032a3816b128af92de2524fb0ea0b8597ae961cb01bd33931a71f623c912acfbf524f1a7a17bca2f9dc36ed525c626867bc3b92abac4d3e66bf8fbc967cc5022431c9dc1425ba32ddc0684680865df9b8f3e0729831612c4769483a2a6ca163a0c7666c9c1f957607ad01a8e091c96fd42f77fefa4c67a73ab9cb576535d30ce6440f1e25f79d90411668b1fbdecd4b053ca82ed481ace848f3cf03a461873d8cd52dab2b0c5586038103ff0d3545e38b095582fc6ff7ccfb2fb7d99647cd47000a539ecd888f4c77fb5fb2b1b89bca442a558cd8169fe8a2050f547b1770c0922ca2706af93b96b6b92bbd5df60ab26dd1f43744288eaba62b22dfd2c45251f9f96f23af87c6854b98a5446d4b3033ec2c677e082df8d2d705de0278158a07c75a59a09ac7446e9c79d66fffe6fb8d490c8c0a8e07c11fe94f7bdd282b16ac1cb030dd99d01382c512f8ef90a5e3b149063298d769764a8ea48953e5c8c26c1e4f38cfec4331db3cf2e8cf4e6e047acd4a857e18e947602db8537ee660ef48a0528e947d1d07b29e29bf327771f684ef1ef49017bc6692c81d62f2cfd6a2ff64599460e19377d5cc4fd9348fa09b2224fb8e45dc8b9b823f77dcadd93ee04235c0bb5d727ae933cbfa3b4e3b265da08f3e8f83e412201872172af3f32cc8198d094b1f8e41f26aa5b173b52209fbf5742cac9c3eededbe0112722549f17097fb7286f3a28498b39cbbb09b429781cb0fd2b3dab3cc61b7075346a2a94e1d1d6226ee49948a79e95f93ddceff9e8314c425f26673eb2eeba53dcd8cd45cede7d80151f65d62ee1b8eddd87551c8f2a23f060c2ec84a177271ef2c56c5640e4223a768d02c6d304b7c8e9ae74627f69ae83a2972cac08214dcdf158e7829719e02b32a948a580c9503bf9cb4f053ac77baeded6feddbe4274705c386a3db8bb975f77ea38dc4c296a677cce586fa71dc7b8ce431831023401c666a616a8e06061fb9a5fef5bfbc4173864834784745bb5daf33de3d94dd8a1ccc5c58c80de6715693b5230063b93a2ebf8e293a77e7957cd3d3851c9a624770ae144df1fc8256a2dec3e2fe95719f45afca429cf0221a03547ac610f214dc2c2eb0db863c024209404660116283e5c69a694d2c21e95337946c561dcff0ae0964d8121e37e4761262208243c713d774e1038e826302399cd8c5149b613cbf8b5598da1b8a9afe7d55a46014b92a86abe8041cd041ea78c0b9e511fc6d5765f5334d1c724d3645357521b886d04401463b12e3581a4af7ae1a685eeed5e02901f44027fc458aaa91a410c10cf4bbf190a3b44a9e1effbf5f529a2a4210f72b57206b1a42c6d96926a8dd24ff1e41e565a917788001254373330b6e1e1edc515fbc1925d08180d7d15f46b67a6a7d023555b25bc6824ce773ce40ca02c579266ceda6480457945ab78698ef9ad0369242949d2a8320ad3f6953f3d18208a2aaa0f4e9091ec19399d61bcf49737af16d3fd664098f3213e66ba7b0e188630e7c0172febaa10e6beab47b8a77fb584eca02ac982840c19d93a7c0d1144d846e35fd1347ce450626f0dcfa212eff944d554aaa414bba64fb35e5e721952ffe764ade6e650707c3881d2933f06ce446edeb8d5fd2b53b717a60d1ac08a26e8100b0ea87dabcc29665c25296cdef11ade670da209d6c7f4249fddf43466050f84671bde8220f74d48a25c3dbe3ec5629f7b38d59df2ce8d197adaa10e6bb7993516388e3ecd1461c4114922aebf7d054daf26ecc5768682339d0a82422bb198197fd26e8159bbc70c01321aa85a6be2ae1f04152e60b0e9779d783ef6549ca8cd2bca40094d1537177454f2e78113d378a13d3cd1bf6675bcf4031b31d173832bc3578891d325344089d8e04295b462ebd85d5bf724b6c80e5b1a2ef290f4e65ec9cd210d29934f104e1d878e3e9828f1060006e4893cc166875931a22b1add996026ec4a122f897bc7c9d66087670f3a1660049817b5375b53dadd0c4a0edff96127e8b5ee7141430736c2e7ca0d1abb94dfa6a701ecdc8a1fd8987f174167f43b8166fd05764c8a789baa01149bd40af9fb1274876b2ac0ac47c5dc4d471c56f1847500cd34c346be0163fed82779f0beabd37e01e5b524b38ce825dc4c2159d7efb6230919633b43136dd1de219eed093fa343aa86a354a892c0a1ada2b261282fac37a1f7c849c1104f7112561ff27ca605383556e26c7868db86272a22edc70fd439daf13b475e1baca12b67ead2797b8ffdab50c8bf31009573183903391b7de41158d6777f3108cb3734e6366084db0c98bc528715067ab85c61bec84993422c919d1091f841cc55f4fcf40148b82adef9a2b30eb4f6b135dd2f36be2c1eddb086654ca7407d2d118e21230e4183111d5b39e4e8bf203172cef9ac0dacb122f94bcae86b2eeaf1f95a0c8bfee21532ef1ca237a49981b6fc8c53519e2278e962c9a1519af273c1f83934c92dcf4777ad7d8ba7ca62bb1213f8cefe288b925200132ab5d7a994b54e7120042c3f3b20e12eaeb8c7c7a8e4ddfd1365ac8fe26c7b966850af113b9e795a452af2cb2d39e6740548fd12e092bb4996a5b01e87b4645bca9ff9c0e1b532b43584489ab1e9e7e845c3a2f46cfb80250e28690d8a7967c2a7b9df14facd5b4e144514fd1ccc316a9902a3cbf7277fe536759aaa41f27e47a0c50b6d0eed4c8b95f54b4d32b2c5c00e2670168d2d374c58bdb715514a8473b275e9fb2ee34a18a3165376bc83966023ac7f2bf5063968b0a83e972780b90a3e52425f3da8793ff261e08283c5a45b40963ee510aef3b6e11557463e2d6276fb9691e6c606d0f3649f7cbce463c77a0282ab43d08682c2d8339c6c2ef213d7ed652e8d214deb59ea2e73b115638389b3c59535437d8ff4f6febe6e52a93c7803cbf54ad960a00cc45f2f1a5b519903e42a19c806712e7cae2f4ea8af4dc5cd41b55238d5d4ee81453f250de420633cc84bf072d5ec28368d43b25b9ee9f7dce33ed8e37fcb40af9486170f80958f54df3ee9f52100e7bb62db9acfc9985ef06593c46d303a80912b62c07e99b2036400849ec38ae41804e2838b311c454c8c7562ced8c7b17fb7b7a14ff98cf288738fc90e1d8e0cd74d1db3a973d1af413d135a7d66aba0ef396e1ca640013faf8f5c6ae7ca91d9d9379658db2d211ff9ba48187a84c47bed4542953a9eddbbc9cd4ccc5041f3e125b125034056430d54fe061fa9e85f0fdd47497a52f2f95d8df675f212e40f070a261a6854e2bc6b07b09d06b659b541ac590cb6c933666228101a95a8b67b2a729d97bd5051f7298c3bbaaa282e9073bbb6d2a1d8120571618df5b536caa5e4e981e5cf1e5d0730d97d592215fbfce2018cae03e37f207c8966a8d568e9156becabd460a73b09e0c48db1ebbeb150562fac997c33185c93d7cd6c736892c5cc0d67ec89f59d624df0eb6af3bfc6f3e812546d03d7c72021c0a1020c5d18ef9dfc10ac592c126726b8a69ead56460f1e3fe7c656c17abf74dab6446af76fa308cfedf6f3612840c102eb5242fa1e8d24bc0d68268e1af8b2e933d6d29ccccd88624a43a5c0a6c57ec21c217d1adfadc08af9ad9f842ae14d1bf49e43beb9458ec566f09ee71c2b6ffbebd57f6b7bc48d24d638b9ff2aba808558f59dbea4dfa4b17f8896a83d422962d6f480498cd082a66189a4af592d58974ac42bce57ab3075171acac38c11541996932d2f5b67aec4b5d6f1d89457a9ad5a137d96d4c44dd7c7009ecdac3f1ae479ef0f6bb6f1b5e8dc35da1dc853dfff9dc7341218fa65aa8f412b1f5ace70737bb86cf9a0fe049b688a64162ae3a097b19a87590dd002f3364be55efe5102c88cceef31bcdbfabcf6894d65632dda242fb9e5e125ccb4be4478979eb8a049df8fa1129701814c872db5c2d83a49ad636c23d3ec18759c652da693da365b5cfeb6d93d6ec55867ab9c5248770db99b2b54282a3ab473e840e3cb2f91fb3ad86018b8524e1587ea124f37919d6bee859d6e7341f0101b462118c632f1fa051a50bae810156e88b349dc1cb47edd43227554578fcb211a4521406bab4cd8f3b9cb1d4dcef38347f5fd752af001e90d0be1b33c2813f174fe27e26c5bde225897f657c64ad029bf6cd5529ce952b67fb1733a22cd3d0269ecdebcce8c9da1c3944a1d473e543bf2f6e415ddae918eb008559b1534ff839d6b5dea041a794826b3def59bb52bab885b127219053feaa3d0a0eeebaa759e00b32d8a68c6a8b440285eb67e73a6b320c0acdf7794473cff2f54e11c2e97f6edf61bbcb0e02d6d51121357a38d4aac55a1778dc2a3f7b3b6930e6e8efaeaa0d939d570aec8617061f2b7104550b8af990fca28e4a5933f099d3b2d5fad2b5f5404e0061da7b0b00d8a6aa5ee4666e9d6d63fef34bbdc019c10ee1148d531eff8d9c95c3ab03e68b1f51162dfc737f4b5fa15ca0aa7de3c454285f54946bfb7ca47c0f07bd35a5da1d15ea85b10253a23489d1f0796c1dc251d84ca7758d7288c31e894e9e75c8181ed6ca862cb3aa6181ef3dafba830c230ac1ee2c2da3817ae81608bdb8330c581f0eb2bcb4308d20c7350377172156ee6b7188841bcb931f1b9a8068cd16134c8b9d7e0a593087bbf7f071e949a29514d719460e590d8ae1a7e8bf5d1ea8c09b950c7d31c0c1ee6fca3a9e99d84c70f2cc1af5cab29d7d2add51a49c7755d25f98bd0eb3b0580d308510a34ef9263a211d59b0757d0db560cceb5874672e1e0c53ff6419f329965705f2eafd09208ff6ab40bd8af7bff660894d3502056f9defbe18ed367b33c3fddf52e5fa2f076f476257bf8f7bf21b0b794cdc7a3ec6a4b4e32cf800381e597e4e52f68a034f619404228b4612da2c5e21baded8569245bfdc6a5229ac5623c742ea611a89d0885605ac55f5e8ebb394897079c3e12d0b7cbe01e3521d8a4b9af068b0dbb64e21c5b90f5b8b0e9b5216c4f06b3bbc5ef5a01f2a6bae101e4340682e3b6aba23839a763132086c4c168b7784d440f164ca165423c89fb410b4dab096d0e3561f8a277c53994fd36091edd82d32c8c3ceb6f7aa85de55a9afb708d9b3c646a80a1b84ffd9749933816c3a5dc15126c09f235e8c9aa28f29b18882e200404cba5f0eb7e3939c28be4507cde738647e76f96e46bbb164fb4c0f89a88d104ce40f30b5b2baf28b837c58aef74327386526938557035c2ee9a38e82a994d597f32f151c9eeed127f140479ca1709515d89d7ce52a8e1137eb75295a9cdcec3c769be69d564f6a46619756f60623d5b0a888be3fbea902c6e13ba7a6b69f28e719f5cf8979f353f86b4200fe749d3a9fd18d1cae45f788d9a0246573bc063fb3cb0645af0db0326a779213a2a877b4d67812c275f167564bc00e379b02851cc9334e0662968d26f0e3263c26af3d9e84526fc8ff3577671913fe1bdb3e73d75f65245b0c5c68889cfa3a6b961b873060f09ecd90466f00fb1df2d3655e8e7a5b04ff2944c48d51f013c789f32861191e2b4ae4ea6678318cf66aaec41a4da0ff43ada2f504090287f94d64480c066a043ce4bf2410945b5eb448846a9107f9420e3f59a5d31f07cbb0d7715007d09a5e5b6caa1976b1b5c9929b489b2dfd6e0c8c5be31f516c1455d0d2afab8f8e855b8a387345bced4164ab214c59b7d3f9ec8246b4aa8b9a9dda9673a7bf445fcc6405def4fff5248e2a41e3c3fc406618293cb20e3c9d2e8a02ff97e235a527361bf9368a02907fbaa1ac82c269ce4a936807d2a45f5f66b34a89791db608e2a891f26cb12e10d9615c59718d280f583820e49a8b143b7bcaa783fde322a9e7d0e84e590936656caee31f4fa7e1e023508f802a59839cdbb2de1560f85dc3dad6cba8c941964ec81f57843e429aa7c5271924bfed5e740bb67d4ec9997ac750905f6ac708444becd55bb621fea5b46ddb7dbcab6dbd9c96df1d9da570003777784941d22e1c0ce2800554fd3f2b2f79a85a7c2ed021f0b6df92bdfe3d121b9a917f241ff61b383f6de3f6efa16abead17a1052e59b6a245d2af39e24b97d8fa569c8ceea68d78dd7fdb1542dd56bb3250c6457a2531644ce961dd6ac721e3163abf86feae2d7f623225174a88562b0ce2cb46be9d00495e7fa1292c4ca1be0a3da31a58b9b851be830e03064811306c590b05adbe607b16fa98903116b295f95c8c7c0f492ca9c71a29af28d474fe1698fc62cec3ce06fb776ab86f462bb4a1cfafa5eac80e70ece7e8c27c50709636196f22c67f544c0e30e93ce2e71b6b38636aa586bd8ed20eed23ae95e5154ddd455006dc2b20c886f89275088b857cc4f6718ddd2e453d5a9c938b3a6d7608cbb92cb023622dd453fc6ac312e72720eea176a90ad81cedbb9102881e63b8a9cae528f8499c30ee9916d2d0a1bee82ff42e9f3342989c1d28ce2587dad460cd5efe86dabdbedb9a486c846d5d8567c4fedfa68ae50365dd4c9f3714db09a153ac64df6f0270db502892937fb46d52691ddf4d25d714625dec5d47ede48a1d6b2fbc457d606f505b302485fcf33fabcbece135eb619451dde0ae8980766b356fd0894d3adc659340daa2ed132a345119b4f709194a7508d5745e1e3a44d0db51b74230b46d98980542adc4fa1b738c2c46e355a34738ea9185deb7b25000368d87918cd02ed835e9f5028d94e06abbc81a4356c80c11cffa86cfad0c1781684100a47c4b6cd37f0a4ace75b6399ce5fba164bcfa50cb2ce746a703657da8d0dd97734703751638667939332ec2e1c0eb5cd663aa0db1ec3b1e8a79df2b38f2749aacd03c324f9594b6827290742862d6e0f40c2411fe6ced50380bfdaf9769603e01297a568c2be3134f9165dbb083c65281b74d94c570949418f367ea9e3f08341c73a7fda8409a47df44755bcbb1421368c864e8b70cc03ffc004c664025b01e947afa359893b96dd39af714cb4f64f592b9678e79e52ee86a06dfbb4d0607a041c7ee6842f45ffe76a6c079985a093e89cbc121fe04a45ab4baace0bd074fb92b45753ffab14ab7c9608a727245328b40e67b7e9598b7cafb7971974b3c65d0a353ab5a166125632cd974113e6438d700363647a95ce3832d5891877f7ea64acdfee2310dc24c43da8dbc54c6e57939dfd54624cdba5a340f8a3f58b8019800d6f89cdb1e7b1bef8b827ba90d3b35731b2f5af1171f9f1c583ceca1cc09b062ad26528b3d571720b6969dfe7a4d57bfd8729ffe0a26375cac61b288755e7939d43c1a0e03878f901ec0a80c116505ad012bc125add313428e7cb3acbd5e2a4cca75aaaf00cf99e96e6fdb7d820a0eef7eac69518ef61e192a83f5dd9c3f80466bc721314c02ea881bc8860289ce4b73a51d2007d7941920d926ca70d9bc1e2b7e543baa040a51de0b9bdddf17412b595bda8872e22f2889b37c3277e7eb788ec9ae5b04c37e69db18904fcd74f5df69d66e4a917437751ccde70b109d60e2818c5c8293894f81a801d49c1728016c40a2c105a8a210a3464e9658ec93bc4131fe1941db9b5819c0322142bbdb768ed709234a05ed6433e90b01b805d6aaebf5f629c2441a193e0c1111c2412e17a5c58a5f4b5b9f999a84821b7340738d9fb69a1ad183bfa41644f518b426b91aa2e02dca161ad1e1847bec9b549124146ec5fceefdbbf16643d1a9b00554109326ae321c32a8fa1405e8c77464a78bc5d05872917eb3706f91d85c14efcef6be442a881fadf036c8299980da6c8023d79ef8a4620f19773c556c9471c727a8abebbd5b4a453da2a29a7c9b319490feeebbf2d5a3c453f6e5fcc7ef4baff3ccc0ed04262aeb747eec20a40091614095648f27d54f7d918f15ab2602c2f196aefae894164b97beeda9209599c605268b829c559d2b16013f848ef0fb4f4134dbb7994a19146b9902157a7870f82105be8b8c36413e78da0cd9257b1c19eea1e4930832390b0b45049b07a2f011e717a282ac9bfa3b762558bdba7389a4f93c17ef857cc0ef8a14ecc4f6e6bfc95e88da73e08b097eccb4fe2b748cbfbdd20d12d862f569e55e81cce65dbc7f32397581a91c7ced7caccac007781168716e9f4e619cbf17845c6e48090a7e6a4405238cc507a09e11a21e674c9dd2504d2fac619d66c5923241f4d8ba7bab21c9527a8f9a4dbc5dbe688a60cfc6c8b7b5620af45d5885f5b8cc0d01328398b4657a43ca807d5c37550b6aa0943ae0206a0f9b51d10f692b5de0d02bc4de0fb558dfb00f87f2bee1eeaab84716b3e9d6d6a9f2d669607a4eb992d61c1d3304ea47fe5891b2666df19edcc5ccbebd9890fd55938b5372d58d797954a5acbcd88df493e6213ef59604849a3a14680fc1870b082c013dd349e57cb93600a61135653db071b84e82010f5c57190b4117dfebc1c418bf0ab00c46bec2678df2a0d913480b1dc6989a5e2631292a958985793d11b684bedb14e98283825565b8b1dd4bf6463475388c9677d754118b8a67142e54b10c05c3d500d2156dc5c02cc59eb8a62cc94c289d927963bdb3769fba7cc2299a0b3109c5f4f7326e58c6aa32ba4ccc28e41a78fc00c7ad7805eb5d3b0f992e7e1ec01b3c51a53b90629db1fc1603701ba39e7b5a1c18769a4c70ce5c202e339c489250baacaad94353bcd930cd3c766fa030fdd9ff28b2ef49d40990f0861fe2deb9264116a5419dc0f4250b42bacdfe52b9191c31b0cde45951d4034ac17fb7365274eb18ca58d60a3dafdcefd6da1c7369b1c406dbece946e1bc9b37b465715b361d60b3016ef5b1a1b26063a6de1b16eb5f4e546b9995b410ee7edaf3fec1a2d72935625c57a76a043bb20e3d7a9d2ec10beb38c89de1248915ad2c1c23a733357cfab9c8950e42ad1059f8641d30632c7bb92b9a4b2e3cf465bd2b94267c1e71d976ca182b92fa4cd13c2777b07f2bff5c9e8aed040a23ef7e4e37acdec96737ac2c8786bf621a1621c84575eae4d0dc2974d2d886f3fb72ed2679c65059c7682092ae17fb2a9f5012a9a893417ec75f8cf93706de3f5bef7ce242434d2bb0def2abfa075eebc72fa740d3917258729337786db368ff5d2e39c06a3a2ac8138459e4f8c11e4ae4fd8ede4860dff4735101bb09cee6de40919af05106d834ed0290d46ea1bc2b09941bf001d61b21c2e2464b9db28d22c8fa2cf2f67a1e9d7504f5fa9707d5b833e318d28b3a44542267ddacbefbdde31ecd652ee921e1c0851f6bae1b701f48dc8eb9562b0f104846da5df2d249a95ebf0ce3441d37de156d90253860755bd3fc7f0f5b91221df9e0065b647cfa26772e53e67f1374da06b5f881ea54bdb0686bb0ed46ba6d43bc2609e7f9f83e9d7facb0e982df384a9eba0d398886832036afdad312690f5dd9fa663fff2ab8a21a4d6e7d02cbdb5980cc53571db7af278c25484763180225c1b5ad535ddc6520b24bb17cf65ef1f465cd11f4129765a39a9c7a4ea7ed5a7b4418d7e90cca35d596bd4116166f4150a245ee6469d8713ba75a2fae20c4e9068ca03ce303d22e4ec04a1a6954c7b285acdd074cc99b1150c8c54fe634fbd448ab5219b512becf8a8cdfe0c64bdbda11a7fc82b521d260f47088d3948a5d1a44de890c0bdaf1ccbff58c834d6aac9888e62dcdab044e4ea2745b60877d72da659dddf56120f2021dadc645c4be3f1764c4bb93f593dd858db1aa63305dda33f6c87b1e8768ea3efadc132621bddc62f5c1cb32ab533cf6110f2191f217d336221a12b712668b5ae76471b819bccb2caa38dbba65d09a0272d1ee4965b3cb044aad7a17133a512f596d6ec392d109f9d330af7131b3115c3481f1eca12796e20cc2be365e503a6a59b9c7f4af63ab73a55080d084930783547ebda34bb527e5feee7793b098b2964405b741a3e18d0dca9f647d50fcd4b669d1d106c17c71dd90c3b94384a8e6497ca77ed2742ac95f7dd3f85936144a5df5123c1c59b9ad5788b3b485e286832e0e7681e21cf9a5bbdb4421656e475f130d54db2d6348f84773582ad61bd7dcf017918b759e36bbf91810fc5a1c5ae8332fdc24c2e3b492dfa44652d8efe67dc1ba0712fc60bfe0d0cef2f41bbe4855654b6f08c3c0df1e68745622252aed972917ebc79cf77888940f725bd8849a4d6a75df40fda71d7e3052fc996f32fe3d53b5272797ea059970e682c7953a008ba55b7e59b58751cd22610864e8d6a93c881831c96f617eec6f8b5814b8b41ca393a001767695e6d306321e337ab6f0b937fed8eb3bdc4af19da8141b9067e20b257cbfa9d13a0a7a92aa626430dda334fdbd96a116bd7db49dfab9ff44d6cea27dee82b81039a5152986e5ef944e11a5874a98e5226f0ff6a44e83352b67afbd58f696d1e85469b19fbedb1242bc36cd0b0bf519eb37c08c2133465c120605a8a36b714bab6030a411970aeb7c5f28c2cd64f2a3f3f57abe2d3199625594941e91da995f1b6dd9799d35018aba4878f14e9805c612c5b07f343afb70dc815e8a5eb7dabc6b0ae316bd1cb710782b6a46e2f1e4d2764bbb9a1cb5c38db9613631e26e2b9cc8d532df578f864c53d1ff306c5980ebea50b725b57616963690bb028adcccbfd76d2ad40ac7f41a259b6418f030e849b6c30053c16766dc4a85b85099f7205b3f44cd0dc4f7ec9dcc2e5c61bc46699dd9a60540443b9ee9fa6bb1d4e6843a0d10b3e99f1f4d2e9fc846c583a74e3ec88658f2a8fbfa16b3a86acc6be7fec8fe3ee6dbfbe058406a9b5bf643d753089718db79b97198fb7c545f7403f3c160f294e5ba1ec112a79c282ce888b25535b0b150f437231e9891fea86d5c0b94362d11746f888c9060b9bfb013c4c804f142e127146bc03102115c96fd489713625a5e5f74ca3b82721a6031a7edc1cdb28f4745368e2a7859e9647e6bec8faa1ef10ec4425ec555616da7c271fb6e68750e4f01916440a824c71566f2b0eddb14391f8adf947a930ffeb24dbb984f183399d3d349fa3b4b258d4171e7c3e8bbc1538af39255313b95f4be6ad1d658085b8d764725f986d7aef519b4e51fc67420fe9135d1eda3481b860e0064be8d0089c85bb68ad630f3ffd9d962f7fdec318e2348482e420449c0f253d66f3142511047c87f618a646ce98f1c2bba778f0f56de6c022082b79d11573de8f109a0e5b4a475ddb656f21ebd99ac3d7eb144eaebde394c88ebf41e7787ce54fee885fd7a20b2d1694f7bdc260f421a0d38994bf23b022cb0ea7817dc381f8b3ece2b17983fab8e03eb047fbf12cdc758865c7816c65282844ba8adf3cfe5720ba85ea02f8d11dfb4269662c86ed623aef3f80e92763665d53052416006c7cc7388f72b81be68dc026a366c1825884ff16119289c43699e6e04063d9dd8424dbeb0512a363183dd087664b2651ff9c3446a12fecfacf378616beb93fa6e6fc3e22971a7a705a4fccacd56b0a0c62f537a49787225041c48389f85db8985784cfa5de95e0a9ff3b49a74ce6129a3a82ec55af17d29cde1b65385d994baa99e1e819966f510368c20afa60304623e74c6f686faf685737dbf998ff677eb35e8705aeb1b349c38f19ac123f6cea4442923b21ec523ecc192aef06abdf926e6983b84fe2f19bbc546ad096a336b578c979d4431c4f96f8dde5a0906f1b86714c857b58d402769458f19090c74970fdaa108a8eb6d80d7561ecea804f3ca4718f6bb847bb01ab7e9497c74723b398fe0e0a5226ca9dc7bd9c891d5d0b91fb58b63dde351b9f35459f8719798ade0e058554c35a7686a1103618efdbb37d9226211b841b01d798e7241bdbc223bf9d119d03c67c2530149b1e9cee8ef9ce4b166d8945fb75fb309df963129ebe4694f8a2954d93e462a3c68dab5e91c8088903443ef6a8321fc55610b71464da3eb0e37cc78fa2dc3d6e8afa023e1e35d5119ce3ac3dd28443977efd4efcb9c7c75758592f762e1cb04a2abe1039fa7b840d84cbd4b9402ca1766a4396a99ec14c02d8c62835372d3bdb1851b37de595251a32739c5c4f51e47fc63b41a07d44917f206134a2c4d0379b164839b50a4db2babddadf441969b78873d36c8ad867af2d079e56c2073942ea3813a67cff26a54e87e0bc119582c6126c187837b0ea099e314a385cd13d99cf2d992c7286376d2764fa069a12dd544ae98e80ab29c4c7aa6ae78966c3be34c1e8ef165c9c64f145afb0845022360aa4327b8bea5168dd9cf0130009b7c47a30eca62ac4ca8d80f2cfbc701d1400ec02ff8a511a4ae3b46c319fabdf5faaaf41628bf0c623db696770f3b6aad4271dbdf74cc6f7b3ca69cbcd5dc7b559e2b17fc1a4c859c2831d05d4b2c1f0fb01900e8c5adf6a104ce2a3d119b31e0c120efc3543478da5ba065ed0170d5366828e128dd94ca2a4aecbd8b2dd2ccab5289392c935e3a3b3efd76ad64a588e498cb65c99d56cf36a99fd95558d3ff6bdc6e0a0e4764b0cc0a808e700d182e48d89e3716ac19b8485e8c44223b23e66cce6754668cc0e4e25b4f337552ddfc777253f27836cd66c1d0","isRememberEnabled":true,"rememberDurationInDays":30,"staticryptSaltUniqueVariableName":"02f523d8f6bd5f91d243ff064c0831c1"};
+
+            // you can edit these values to customize some of the behavior of StatiCrypt
+            const templateConfig = {
+                rememberExpirationKey: "staticrypt_expiration",
+                rememberPassphraseKey: "staticrypt_passphrase",
+                replaceHtmlCallback: null,
+                clearLocalStorageCallback: null,
+            };
+
+            // init the staticrypt engine
+            const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
+
+            // try to automatically decrypt on load if there is a saved password
+            window.onload = async function () {
+                const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+
+                // if we didn't decrypt anything on load, show the password prompt. Otherwise the content has already been
+                // replaced, no need to do anything
+                if (!isSuccessful) {
+                    // hide loading screen
+                    document.getElementById("staticrypt_loading").classList.add("hidden");
+                    document.getElementById("staticrypt_content").classList.remove("hidden");
+                    document.getElementById("staticrypt-password").focus();
+
+                    // show the remember me checkbox
+                    if (isRememberEnabled) {
+                        document.getElementById("staticrypt-remember-label").classList.remove("hidden");
+                    }
+                }
+            };
+
+            // toggle password visibility
+            const toggleIcon = document.querySelector(".staticrypt-toggle-password-visibility");
+            // these two icons are coming from FontAwesome
+            const imgSrcEyeClosed =
+                "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg==";
+            const imgSrcEyeOpened =
+                "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTI4OCAzMmMtODAuOCAwLTE0NS41IDM2LjgtMTkyLjYgODAuNkM0OC42IDE1NiAxNy4zIDIwOCAyLjUgMjQzLjdjLTMuMyA3LjktMy4zIDE2LjcgMCAyNC42QzE3LjMgMzA0IDQ4LjYgMzU2IDk1LjQgMzk5LjRDMTQyLjUgNDQzLjIgMjA3LjIgNDgwIDI4OCA0ODBzMTQ1LjUtMzYuOCAxOTIuNi04MC42YzQ2LjgtNDMuNSA3OC4xLTk1LjQgOTMtMTMxLjFjMy4zLTcuOSAzLjMtMTYuNyAwLTI0LjZjLTE0LjktMzUuNy00Ni4yLTg3LjctOTMtMTMxLjFDNDMzLjUgNjguOCAzNjguOCAzMiAyODggMzJ6TTE0NCAyNTZhMTQ0IDE0NCAwIDEgMSAyODggMCAxNDQgMTQ0IDAgMSAxIC0yODggMHptMTQ0LTY0YzAgMzUuMy0yOC43IDY0LTY0IDY0Yy03LjEgMC0xMy45LTEuMi0yMC4zLTMuM2MtNS41LTEuOC0xMS45IDEuNi0xMS43IDcuNGMuMyA2LjkgMS4zIDEzLjggMy4yIDIwLjdjMTMuNyA1MS4yIDY2LjQgODEuNiAxMTcuNiA2Ny45czgxLjYtNjYuNCA2Ny45LTExNy42Yy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM3oiLz48L3N2Zz4=";
+            toggleIcon.addEventListener("click", function () {
+                const passwordInput = document.getElementById("staticrypt-password");
+                if (passwordInput.type === "password") {
+                    passwordInput.type = "text";
+                    toggleIcon.src = imgSrcEyeOpened;
+                    toggleIcon.alt = templateToggleAltHide;
+                    toggleIcon.title = templateToggleAltHide;
+                } else {
+                    passwordInput.type = "password";
+                    toggleIcon.src = imgSrcEyeClosed;
+                    toggleIcon.alt = templateToggleAltShow;
+                    toggleIcon.title = templateToggleAltShow;
+                }
+            });
+
+            // handle password form submission
+            document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const password = document.getElementById("staticrypt-password").value,
+                    isRememberChecked = document.getElementById("staticrypt-remember").checked;
+
+                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
+
+                if (!isSuccessful) {
+                    alert(templateError);
+                }
+            });
+        </script>
+    </body>
+</html>

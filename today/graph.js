@@ -26,7 +26,7 @@ function NDpub(n,p){n=+n;var a=n%10,b=n%100;if(p)return n+' '+(a==1&&b!=11?'пу
     var a=G.by[l.s||l.source.id],b=G.by[l.t||l.target.id], ms=(l.m||[]).map(function(i){return G.mat[i];}).filter(Boolean);
     var h='<b>'+esc(a.label)+' – '+esc(b.label)+'</b>';
     if(l.mem&&l.role) h+='<p class="small" style="margin:4px 0">Инициатор или ответственный: '+esc(l.role)+'. <a href="'+(a.t==='law'?a.href:b.href)+'">Страница закона</a></p>'; else if(l.mem) h+='<p class="small" style="margin:4px 0">Членство: '+esc(a.t==='person'?a.label:b.label)+' входит в '+esc(a.t==='person'?b.label:a.label)+'.</p>';
-    h+=ms.length?'<p class="small muted" style="margin:4px 0 0">Общие материалы: '+ms.length+'</p><ul class="small">'+ms.map(function(m){return '<li><a href="'+m.href+'">'+esc(m.title)+'</a> · '+dd(m.date)+' · <span class="ex">пример</span></li>';}).join('')+'</ul>':'<p class="small muted" style="margin:4px 0 0">Совместных материалов нет.</p>';
+    h+=ms.length?'<p class="small muted" style="margin:4px 0 0">Общие материалы: '+ms.length+'</p><ul class="small">'+ms.map(function(m){return '<li><a href="'+m.href+'">'+esc(m.title)+'</a> · '+esc(m.dl||dd(m.date))+'</li>';}).join('')+'</ul>':'<p class="small muted" style="margin:4px 0 0">Совместных материалов нет.</p>';
     return h;
   }
 
@@ -138,7 +138,7 @@ function NDpub(n,p){n=+n;var a=n%10,b=n%100;if(p)return n+' '+(a==1&&b!=11?'пу
         var top=Object.keys(co).sort(function(a,b){return co[b]-co[a];}).slice(0,6);
         var per=st.days?'за '+st.days+' дней':'за всё время';
         info.innerHTML='<div class="pt" style="display:flex;gap:10px;align-items:center">'+av(n)+'<div><b style="font:600 18px/1.25 Literata,serif">'+esc(n.label)+'</b><p class="small muted" style="margin:2px 0 0">'+esc(n.pos||TN[n.t]||'')+'</p></div></div><p class="small" style="margin:8px 0"><a href="'+n.href+'">'+(n.t==='person'?'Карточка':'Страница')+'</a>'+(n.t==='person'?' · <a href="./tag.html?id='+encodeURIComponent(n.id)+'">все материалы</a>':'')+'</p>'+
-          '<h4 class="kick" style="margin:10px 0 4px">Ключевые материалы '+per+'</h4>'+(ms.length?'<ul class="small">'+ms.slice(0,5).map(function(m){return '<li><a href="'+m.href+'">'+esc(m.title)+'</a> · '+dd(m.date)+'</li>';}).join('')+'</ul>':'<p class="small muted">Нет материалов '+per+'.</p>')+
+          '<h4 class="kick" style="margin:10px 0 4px">Ключевые материалы '+per+'</h4>'+(ms.length?'<ul class="small">'+ms.slice(0,5).map(function(m){return '<li><a href="'+m.href+'">'+esc(m.title)+'</a> · '+esc(m.dl||dd(m.date))+'</li>';}).join('')+'</ul>':'<p class="small muted">Нет материалов '+per+'.</p>')+
           (top.length?'<h4 class="kick" style="margin:10px 0 4px">Вместе с</h4><ul class="small">'+top.map(function(e){return '<li>'+esc(G.by[e].label)+' – '+NDpub(co[e])+'</li>';}).join('')+'</ul>':'');
       }
       function select(n,src){ hl=n.id; show(n); if(cur) cur.nd.classed('hl',function(x){return x.id===hl;}); if(mob()&&D){ only=n.id; renderList(); if(src==='find') info.scrollIntoView({block:'start'}); } }

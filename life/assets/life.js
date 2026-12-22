@@ -1,10 +1,29 @@
-/* Nagazi Life – меню, город из ?city=, фильтры календаря, .ics, форма-заглушка. Без хранилищ браузера. */
+/* Nagazi Life – меню, город из ?city= и cookie nagazi_city, подборки по дате Тбилиси, фильтры календаря, .ics. Без хранилищ браузера. */
 (function () {
   var CITIES = ['tbilisi', 'batumi', 'kutaisi', 'other'];
   var CITY_IN = { tbilisi: 'в Тбилиси', batumi: 'в Батуми', kutaisi: 'в Кутаиси', other: 'в регионах' };
   var qs = new URLSearchParams(location.search);
+  // город: ?city= в адресе, иначе cookie nagazi_city (без хранилищ браузера)
   var city = qs.get('city');
+  var CK = '; path=/; max-age=31536000; SameSite=Lax';
+  if (city) {
+    if (CITIES.indexOf(city) >= 0) document.cookie = 'nagazi_city=' + city + CK;
+    else if (city === 'all') document.cookie = 'nagazi_city=; path=/; max-age=0; SameSite=Lax';
+  } else {
+    var ck = document.cookie.match(/(?:^|; )nagazi_city=([^;]*)/);
+    city = ck ? decodeURIComponent(ck[1]) : null;
+  }
   if (CITIES.indexOf(city) < 0) city = null;
+
+  // дата посетителя по времени Тбилиси
+  function tbDate(d) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tbilisi', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date()); }
+    catch (e) { var x = new Date(Date.now() + 4 * 3600e3); return x.toISOString().slice(0, 10); }
+  }
+  var TD = tbDate();
+
+  // страница события: «Событие прошло» по дате посетителя
+  document.querySelectorAll('.past[data-end]').forEach(function (p) { if (p.getAttribute('data-end') < TD) p.hidden = false; });
 
   // меню
   var bg = document.querySelector('.burger'), mn = document.getElementById('mnav');
@@ -60,6 +79,49 @@
       m.classList.toggle('ym-empty', !any);
     });
   }
+
+  // подборки «Сегодня», «Выходные», «С детьми», «Бесплатно»: пересчёт по дате посетителя и городу
+  var LF = document.getElementById('lf-data');
+  if (LF) (function () {
+    var D = JSON.parse(LF.textContent), tpl = document.getElementById('lf-tpl');
+    if (D.built === TD && !city) return;            // статический список уже верный
+    var MG = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    var MS = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+    var WD = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+    function dd(s) { var p = s.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+    function iso(d) { return d.toISOString().slice(0, 10); }
+    function add(s, n) { var d = dd(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
+    var T = dd(TD), wd = T.getUTCDay(), sat, sun;
+    if (wd === 6) sat = TD; else if (wd === 0) sat = add(TD, -1); else sat = add(TD, 6 - wd);
+    sun = add(sat, 1);
+    var items = D.items.filter(function (x) { return x.e >= TD && (!city || x.c === city || x.a); });
+    var exact = items.filter(function (x) { return x.s; });
+    var main, near = [], more = [];
+    var key = function (x) { return (x.l ? '1' : '0') + (x.s > TD ? x.s : TD) + x.t; };
+    if (D.kind === 'today') main = exact.filter(function (x) { return x.s <= TD && x.e >= TD; });
+    else if (D.kind === 'weekend') main = exact.filter(function (x) { return x.s <= sun && x.e >= sat; });
+    else { main = exact.slice(); more = items.filter(function (x) { return !x.s; }); }
+    main.sort(function (a, b) { return key(a) < key(b) ? -1 : 1; });
+    if ((D.kind === 'today' || D.kind === 'weekend') && main.length < 6)
+      near = exact.filter(function (x) { return x.s > TD && main.indexOf(x) < 0; }).sort(function (a, b) { return a.s < b.s ? -1 : 1; }).slice(0, 8 - main.length);
+    function fill(id, list) {
+      var box = document.getElementById(id); if (!box) return;
+      box.innerHTML = '';
+      list.forEach(function (x) { var n = tpl.content.querySelector('[data-id="' + x.i + '"]'); if (n) box.appendChild(n.cloneNode(true)); });
+      var s = document.getElementById(id + '-s'); if (s) s.hidden = !list.length;
+    }
+    fill('lf-main', main); fill('lf-near', near); fill('lf-more', more);
+    var ms = document.getElementById('lf-main-s'); if (ms) ms.hidden = false;
+    var em = document.getElementById('lf-empty'); if (em) em.hidden = main.length > 0;
+    var n = main.length + more.length, nn = n % 100, n1 = n % 10;
+    document.getElementById('lf-n').textContent = n;
+    document.getElementById('lf-nw').textContent = (nn > 10 && nn < 20) ? 'событий' : n1 === 1 ? 'событие' : (n1 > 1 && n1 < 5) ? 'события' : 'событий';
+    var w = null;
+    if (D.kind === 'today') w = WD[wd] + ', ' + T.getUTCDate() + ' ' + MG[T.getUTCMonth()] + ' ' + T.getUTCFullYear();
+    if (D.kind === 'weekend') { var a = dd(sat), b = dd(sun); w = a.getUTCMonth() === b.getUTCMonth() ? a.getUTCDate() + '–' + b.getUTCDate() + ' ' + MG[b.getUTCMonth()] : a.getUTCDate() + ' ' + MS[a.getUTCMonth()] + ' – ' + b.getUTCDate() + ' ' + MS[b.getUTCMonth()]; }
+    if (w) { document.getElementById('lf-when').textContent = w; document.getElementById('lf-h').textContent = w.charAt(0).toUpperCase() + w.slice(1); }
+    if (city) { var hc = document.querySelector('[data-cityname]'); if (hc) hc.textContent = CITY_IN[city]; }
+  })();
 
   // календарь
   if (document.body.classList.contains('calpage')) {

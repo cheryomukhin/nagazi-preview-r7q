@@ -31,12 +31,12 @@
   // price table
   const pt=$('#ptable');
   if(pt){
-    const RATE=2.5851;
+    const RATE=2.5846;
     const D=[
-      ['Жильё','Аренда 1-комн., центр, месяц',1308.42,900,1900],
-      ['Жильё','Аренда 1-комн., не центр, месяц',1047.23,810,1551],
-      ['Жильё','Аренда 3-комн., центр, месяц',2638.35,1809.5,3619],
-      ['Жильё','Аренда 3-комн., не центр, месяц',1811.64,1292.5,2500],
+      ['Жильё','Аренда 1-комн., центр, месяц',1307.99,900,1900],
+      ['Жильё','Аренда 1-комн., не центр, месяц',1046.88,810,1550.16],
+      ['Жильё','Аренда 3-комн., центр, месяц',2637.40,1808.52,3617.04],
+      ['Жильё','Аренда 3-комн., не центр, месяц',1811.00,1291.8,2500],
       ['Жильё','Покупка, м² в центре',4499.27,3955.05,5971.35],
       ['Жильё','Покупка, м² не в центре',3280.76,2946.9,3877.5],
       ['Жильё','Коммунальные, 85 м², месяц',176.51,113,434.44],
@@ -66,13 +66,13 @@
     const render=()=>{
       let html='',last='';
       D.filter(r=>g==='all'||r[0]===g).forEach(r=>{
-        if(r[0]!==last){html+=`<tr class="pgroup"><td colspan="5">${r[0]}</td></tr>`;last=r[0];}
+        if(r[0]!==last){html+=`<tr class="pgroup"><td colspan="4">${r[0]}</td></tr>`;last=r[0];}
         const pc=r[5]==='%';const span=r[4]*1.15;const l=r[3]/span*100,w=(r[4]-r[3])/span*100,m=r[2]/span*100;
         const v=pc?fmt(r[2],1)+'%':money(r[2]); const rg=pc?`${fmt(r[3])}–${fmt(r[4])}%`:`${money(r[3],r[2])} – ${money(r[4],r[2])}`;
-        html+=`<tr><td>${r[1]}</td><td class="r v">${v}</td><td class="hide-m"><div class="bar"><i style="left:${l}%;width:${w}%"></i><b style="left:${m}%"></b></div></td><td class="r muted hide-m">${rg}</td><td class="r muted" title="Свой замер по этой позиции не делали">–</td></tr>`;
+        html+=`<tr><td>${r[1]}</td><td class="r v">${v}</td><td class="hide-m"><div class="bar"><i style="left:${l}%;width:${w}%"></i><b style="left:${m}%"></b></div></td><td class="r muted hide-m">${rg}</td></tr>`;
       });
       $('tbody',pt).innerHTML=html;
-      const c1=1622.3+1308.42, c4=6044.3+2638.35, cb=4499.27;
+      const c1=1623.9+1307.99, c4=6051.4+2637.40, cb=4499.27;
       $('#c1').textContent=money(c1); $('#c4').textContent=money(c4); $('#cb').textContent=money(cb);
       basket();
     };
@@ -80,8 +80,8 @@
     $$('.seg button').forEach(b=>b.addEventListener('click',()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');cur=b.dataset.cur;render();}));
     function basket(){
       const who=$('#b-who').value, where=$('#b-where').value;
-      const base=who==='1'?1622.3:6044.3;
-      const rent= who==='1'?(where==='c'?1308.42:1047.23):(where==='c'?2638.35:1811.64);
+      const base=who==='1'?1623.9:6051.4;
+      const rent= who==='1'?(where==='c'?1307.99:1046.88):(where==='c'?2637.40:1811.00);
       const rows=[[who==='1'?'Аренда 1-комн.':'Аренда 3-комн.',rent],['Базовые расходы (Numbeo)',base]];
       if($('#b-kg').checked) rows.push(['Детский сад',777.5]);
       if($('#b-fit').checked) rows.push(['Фитнес',155.42*(who==='1'?1:2)]);
@@ -123,7 +123,7 @@
     $('o-mirent').textContent='$'+fmt(r); $('o-midep').textContent=dep+' мес.'; $('o-mifee').textContent=fee+'%'; $('o-miut').textContent='$'+fmt(ut); $('o-mipre').textContent=pre+' мес.';
     const first=r*pre+r*dep+r*fee/100+ut; const month=r+ut;
     $('r-first').textContent='$'+fmt(first); $('r-mmonth').textContent='$'+fmt(month); $('r-year').textContent='$'+fmt(month*12+r*fee/100);
-    const med=1308/2.5851; const diff=(r-med)/med*100;
+    const med=1308/2.5846; const diff=(r-med)/med*100;
     $('r-med').textContent=(diff>=0?'+':'–')+fmt(Math.abs(diff))+'% к средней по центру';
   };
   ['mi-rent','mi-dep','mi-fee','mi-ut','mi-pre'].forEach(i=>$(i).addEventListener('input',run)); run();
@@ -134,7 +134,7 @@
   const $=id=>document.getElementById(id); let k=1;
   const fmt=n=>Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g,'\u202f');
   const run=()=>{ const g=+$('b-g').value, s=+$('b-s').value; $('o-bg').textContent=g; $('o-bs').textContent=s+'%';
-    const b=95/2*g*k*(1+s/100); $('r-bill').textContent='₾'+fmt(b); $('r-billu').textContent='$'+fmt(b/2.5851); $('r-club').textContent='₾'+fmt(b*0.9); $('r-pp').textContent='₾'+fmt(b/g); };
+    const b=95/2*g*k*(1+s/100); $('r-bill').textContent='₾'+fmt(b); $('r-billu').textContent='$'+fmt(b/2.5846); $('r-club').textContent='₾'+fmt(b*0.9); $('r-pp').textContent='₾'+fmt(b/g); };
   f.querySelectorAll('[data-k]').forEach(x=>x.addEventListener('click',()=>{ f.querySelectorAll('[data-k]').forEach(y=>y.setAttribute('aria-pressed','false')); x.setAttribute('aria-pressed','true'); k=+x.dataset.k; run(); }));
   ['b-g','b-s'].forEach(i=>$(i).addEventListener('input',run)); run();
 })();
@@ -199,7 +199,7 @@
     ['Путешествия по Грузии','travel.html','Путешествия'],['Сванетия, Местиа','travel.html#dest','Путешествия'],['Кахетия, вино','travel.html#dest','Путешествия'],['Казбеги','travel.html#dest','Путешествия'],['Боржоми','travel.html#dest','Путешествия'],['Мартвили и каньоны','travel.html#dest','Путешествия'],['Горная Аджария, Гурия','travel.html#dest','Путешествия'],['Маршрут на 1 день','travel.html#r1','Путешествия'],['Маршрут на 3 дня','travel.html#r3','Путешествия'],['Маршрут на 7 дней','travel.html#r7','Путешествия'],['Отели и гостевые дома Select','travel.html#hotels','Путешествия'],['Водители и гиды','travel.html#drivers','Путешествия'],
     ['Первые 24 часа: сим-карта, обмен, такси','first24.html','Путешествия'],['Разговорник: 30 фраз','first24.html#phrases','Путешествия'],['Экстренные номера, 112','first24.html#sos','Путешествия'],['Чаевые','first24.html#tips','Путешествия'],
     ['Аренда квартир','rent.html','Жильё'],['Калькулятор заселения','rent.html#calc-movein','Жильё'],['Вторичка','resale.html','Жильё'],['Ипотека для иностранцев','resale.html#calc-mort','Жильё'],['Новостройки','new.html','Жильё'],['Доходность квартиры','new.html#calc-yield','Жильё'],['Проверка объекта','check.html','Жильё'],['ЖК Marina Club','zhk-marina-club.html','Жильё'],
-    ['ВНЖ и документы','settle.html#vnzh','Устроиться'],['Банк и деньги','settle.html#bank','Устроиться'],['ИП 1%, налоги','settle.html#ip','Устроиться'],['Школы и сады','settle.html#schools','Устроиться'],['Врачи и страховка','settle.html#doctors','Устроиться'],['Каталог специалистов','settle.html#pros','Устроиться'],['Календарь дедлайнов','settle.html#deadlines','Устроиться'],
+    ['Подобрать основание для ВНЖ','vnzh.html','Устроиться'],['ИП и налог 1%: калькулятор','ip.html','Устроиться'],['Сколько стоит жить в Грузии: калькулятор','cost.html','Цены'],['Батуми или Тбилиси','batumi-tbilisi.html','Устроиться'],['Переезд в Батуми','move-batumi.html','Устроиться'],['Переезд в Тбилиси','move-tbilisi.html','Устроиться'],['Работа в Грузии, разрешение на труд','work.html','Устроиться'],['О проекте Nagazi','project.html','Проект'],['Отзывы и претензии','feedback.html','Проект'],['ВНЖ и документы','settle.html#vnzh','Устроиться'],['Банк и деньги','settle.html#bank','Устроиться'],['ИП 1%, налоги','settle.html#ip','Устроиться'],['Школы и сады','settle.html#schools','Устроиться'],['Врачи и страховка','settle.html#doctors','Устроиться'],['Каталог специалистов','settle.html#pros','Устроиться'],['Календарь дедлайнов','settle.html#deadlines','Устроиться'],
     ['Цены в Батуми','prices.html','Цены'],['Корзина месяца','prices.html','Цены'],['Клуб и карта скидок','club.html','Клуб'],['Печатная карта города','club.html','Клуб'],
     ['Редакция','about.html','О проекте'],['Как мы выбираем Select','method.html','О проекте'],['Как мы зарабатываем','money.html','О проекте'],['Для бизнеса: бесплатный кабинет','business.html','О проекте']];
   const sd=$('#srch'), sq=$('#srch-q'), sr=$('#srch-r');

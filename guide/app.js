@@ -66,10 +66,10 @@
     const render=()=>{
       let html='',last='';
       D.filter(r=>g==='all'||r[0]===g).forEach(r=>{
-        if(r[0]!==last){html+=`<tr class="pgroup"><td colspan="4">${r[0]}</td></tr>`;last=r[0];}
+        if(r[0]!==last){html+=`<tr class="pgroup"><td colspan="5">${r[0]}</td></tr>`;last=r[0];}
         const pc=r[5]==='%';const span=r[4]*1.15;const l=r[3]/span*100,w=(r[4]-r[3])/span*100,m=r[2]/span*100;
         const v=pc?fmt(r[2],1)+'%':money(r[2]); const rg=pc?`${fmt(r[3])}–${fmt(r[4])}%`:`${money(r[3],r[2])} – ${money(r[4],r[2])}`;
-        html+=`<tr><td>${r[1]}</td><td class="r v">${v}</td><td class="hide-m"><div class="bar"><i style="left:${l}%;width:${w}%"></i><b style="left:${m}%"></b></div></td><td class="r muted hide-m">${rg}</td></tr>`;
+        html+=`<tr><td>${r[1]}</td><td class="r v">${v}</td><td class="hide-m"><div class="bar"><i style="left:${l}%;width:${w}%"></i><b style="left:${m}%"></b></div></td><td class="r muted hide-m">${rg}</td><td class="r muted" title="Свой замер по этой позиции не делали">–</td></tr>`;
       });
       $('tbody',pt).innerHTML=html;
       const c1=1623.9+1307.99, c4=6051.4+2637.40, cb=4499.27;

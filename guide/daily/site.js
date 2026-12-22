@@ -285,6 +285,16 @@ function NDpub(n,p){n=+n;var a=n%10,b=n%100;if(p)return n+' '+(a==1&&b!=11?'пу
       var x=stk[L].pop(); off(x); fill();
       if(spread()>=d){ on(x); stk[L].push(x); break; }
     }
+    // перебор: если колонки всё ещё расходятся, пробуем добавить в короткую колонку один кандидат и добрать соседнюю
+    if(spread()>TOL){
+      var all=[].concat.apply([],q);
+      function snap(){ return all.map(function(x){return !x.hidden;}); }
+      function rest(s){ all.forEach(function(x,j){ if(s[j]&&x.hidden) on(x); else if(!s[j]&&!x.hidden) off(x); }); }
+      var best=snap(), bd=spread(), base=best;
+      var bs2=cols.map(bottom), S=bs2.indexOf(Math.min.apply(null,bs2));
+      q[S].forEach(function(x){ if(bd<=TOL) return; rest(base); if(!x.hidden||!okPromo(x,gi)) return; on(x); fill(); var d2=spread(); if(d2<bd){ bd=d2; best=snap(); } });
+      rest(best);
+    }
   }
   function run(){ document.querySelectorAll('[data-fit]').forEach(function(g,i){ fit(g,'g'+i); }); }
   window.NDfit=run;
